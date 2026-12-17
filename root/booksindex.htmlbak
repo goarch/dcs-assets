@@ -17562,23 +17562,6 @@
 
     <li class="level_2">Octoechos
         <ul>
-        <li class="level_3">Mode 	
-            <ul>
-            <li class="level_4">8
-                <ul>
-                <li class="level_5">
-                    <ul>
-                    <li class="level_6">
-                        <ul>
-                        <li dcslink="https://dcs.goarch.org"><span class="contributor"></span></li>
-                        </ul>
-                    </li>
-                    </ul>
-                </li>
-                </ul>
-            </li>
-            </ul>
-        </li>
         <li class="level_3">Mode 1
             <ul>
             <li class="level_4">Sunday
@@ -19093,7 +19076,7 @@
                         <ul>
                         <li dcslink="https://dcs.goarch.org/media/scores/dedes/en/oc/m3/d1/ma/w/lauds5.pdf">Score: Staff<span class="contributor">SDedes</span></li>
                         <li dcslink="https://dcs.goarch.org/media/scores/dedes/en/oc/m3/d1/ma/b/lauds5.pdf">Score: Byzantine<span class="contributor">SDedes</span></li>
-                        <li dcslink="https://dcs.goarch.org">Audio<span class="contributor">SDedes</span></li>
+                        <li dcslink="https://dcs.goarch.org/media/a/dedes/oc/m3/d1/ma/lauds5.mp3">Audio<span class="contributor">SDedes</span></li>
                         </ul>
                     </li>
                     <li class="level_6">Lauds Sticheron 6
@@ -22411,7 +22394,7 @@
                 <li class="level_5">Stichera Both now
                     <ul>
                     <li dcslink="https://dcs.goarch.org/media/scores/dedes/en/oc/m5/d1/ve/w/stictheotokion.pdf">Score: Staff<span class="contributor">SDedes</span></li>
-                    <li dcslink="https://dcs.goarch.orgm/dedes/en/oc/m5/d1/ve/b/stictheotokion.pdf">Score: Byzantine<span class="contributor">SDedes</span></li>
+                    <li dcslink="https://dcs.goarch.org/media/scores/dedes/en/oc/m5/d1/ve/b/stictheotokion.pdf">Score: Byzantine<span class="contributor">SDedes</span></li>
                     </ul>
                 </li>
                 <li class="level_5">Apostichon 1
