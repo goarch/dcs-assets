@@ -3591,6 +3591,9 @@ function restoreServicesIndexTable() {
   }
 }
 
+// The new Digital Chant Stand, a separate website (its address, if it moves)
+var NEW_DCS_ADDRESS = 'https://dcs.goarch.org/new/dcs/';
+
 // 3. Dynamic Toggle Button Creator
 function createViewToggleButtons() {
   // Use indexOf instead of String.includes for legacy JS engines
@@ -3603,27 +3606,46 @@ function createViewToggleButtons() {
   wrapper.id = 'view-toggle-wrapper';
   wrapper.style.marginLeft = '10px';
 
-  var calendarBtn = document.createElement('button');
-  calendarBtn.type = 'button';
-  calendarBtn.className = 'view-toggle-btn';
-  calendarBtn.innerHTML = '<i class="fa fa-calendar"></i> Calendar';
-  calendarBtn.addEventListener('click', convertServicesIndexToCalendar);
+  // One button switches between the calendar and the list; its label names the
+  // view it switches to (the page opens in the calendar)
+  var toggleBtn = document.createElement('button');
+  toggleBtn.type = 'button';
+  toggleBtn.className = 'view-toggle-btn';
+  function labelToggle() {
+    var calendarShown = !!document.querySelector('.calendar-stack');
+    toggleBtn.innerHTML = calendarShown ? '<i class="fa fa-list"></i> List View' : '<i class="fa fa-calendar"></i> Calendar';
+    toggleBtn.title = calendarShown ? 'Show the services as a list' : 'Show the services in a calendar';
+  }
+  toggleBtn.addEventListener('click', function () {
+    if (document.querySelector('.calendar-stack')) restoreServicesIndexTable();
+    else convertServicesIndexToCalendar();
+    labelToggle();
+  });
+  wrapper.labelToggle = labelToggle;
 
-  var listBtn = document.createElement('button');
-  listBtn.type = 'button';
-  listBtn.className = 'view-toggle-btn';
-  listBtn.innerHTML = '<i class="fa fa-list"></i> List View';
-  listBtn.addEventListener('click', restoreServicesIndexTable);
+  // The new DCS: a separate website, opened in a new window
+  var newLookBtn = document.createElement('button');
+  newLookBtn.type = 'button';
+  newLookBtn.className = 'view-toggle-btn';
+  newLookBtn.style.marginLeft = '6px';
+  newLookBtn.innerHTML = '<i class="fa fa-external-link"></i> New Look';
+  newLookBtn.title = 'Open the new Digital Chant Stand in a new window';
+  newLookBtn.addEventListener('click', function () {
+    window.open(NEW_DCS_ADDRESS, '_blank', 'noopener');
+  });
 
-  wrapper.appendChild(calendarBtn);
-  wrapper.appendChild(listBtn);
+  wrapper.appendChild(toggleBtn);
+  wrapper.appendChild(newLookBtn);
   menuLink.parentNode.insertBefore(wrapper, menuLink.nextSibling);
+  labelToggle();
 }
 
 // 4. Page Initialization Execution
 function initServicesIndexPage() {
   createViewToggleButtons();
   convertServicesIndexToCalendar();
+  var wrapper = document.getElementById('view-toggle-wrapper');
+  if (wrapper && wrapper.labelToggle) wrapper.labelToggle();
 }
 
 if (document.readyState === 'interactive' || document.readyState === 'complete') {

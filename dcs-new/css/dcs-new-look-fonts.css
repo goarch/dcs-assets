@@ -1,0 +1,38 @@
+/* ============================================================
+   DCS NEW LOOK - text fonts (DRAFT, test site only)
+   ------------------------------------------------------------
+   The fonts offered in Settings. One list for the service pages, the new home
+   pages and the PDF. A browser fetches only the fonts that are in use.
+   Licences: fonts/new-look/OFL.txt and OFL-GFSDidot.txt (SIL Open Font License);
+   Arimo: Apache License 2.0.
+   Gentium is drawn smaller than Literata: size-adjust makes the Greek and the
+   English look the same size side by side.
+   ============================================================ */
+@font-face { font-family: 'DCS Literata'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/new-look/literata-400-normal.ttf) format('truetype'); }
+@font-face { font-family: 'DCS Literata'; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts/new-look/literata-400-italic.ttf) format('truetype'); }
+@font-face { font-family: 'DCS Literata'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/new-look/literata-700-normal.ttf) format('truetype'); }
+@font-face { font-family: 'DCS Literata'; font-style: italic; font-weight: 700; font-display: swap; src: url(fonts/new-look/literata-700-italic.ttf) format('truetype'); }
+@font-face { font-family: 'DCS Gentium'; font-style: normal; font-weight: 400; font-display: swap; size-adjust: 108%; src: url(fonts/new-look/gentium-400-normal.ttf) format('truetype'); }
+@font-face { font-family: 'DCS Gentium'; font-style: italic; font-weight: 400; font-display: swap; size-adjust: 108%; src: url(fonts/new-look/gentium-400-italic.ttf) format('truetype'); }
+@font-face { font-family: 'DCS Gentium'; font-style: normal; font-weight: 700; font-display: swap; size-adjust: 108%; src: url(fonts/new-look/gentium-700-normal.ttf) format('truetype'); }
+@font-face { font-family: 'DCS Gentium'; font-style: italic; font-weight: 700; font-display: swap; size-adjust: 108%; src: url(fonts/new-look/gentium-700-italic.ttf) format('truetype'); }
+@font-face { font-family: 'DCS Source Serif'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/new-look/sourceserif-400-normal.ttf) format('truetype'); }
+@font-face { font-family: 'DCS Source Serif'; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts/new-look/sourceserif-400-italic.ttf) format('truetype'); }
+@font-face { font-family: 'DCS Source Serif'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/new-look/sourceserif-700-normal.ttf) format('truetype'); }
+@font-face { font-family: 'DCS Source Serif'; font-style: italic; font-weight: 700; font-display: swap; src: url(fonts/new-look/sourceserif-700-italic.ttf) format('truetype'); }
+@font-face { font-family: 'DCS Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/new-look/inter-400-normal.ttf) format('truetype'); }
+@font-face { font-family: 'DCS Inter'; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts/new-look/inter-400-italic.ttf) format('truetype'); }
+@font-face { font-family: 'DCS Inter'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/new-look/inter-700-normal.ttf) format('truetype'); }
+@font-face { font-family: 'DCS Inter'; font-style: italic; font-weight: 700; font-display: swap; src: url(fonts/new-look/inter-700-italic.ttf) format('truetype'); }
+@font-face { font-family: 'DCS Atkinson'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/new-look/atkinson-400-normal.ttf) format('truetype'); }
+@font-face { font-family: 'DCS Atkinson'; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts/new-look/atkinson-400-italic.ttf) format('truetype'); }
+@font-face { font-family: 'DCS Atkinson'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/new-look/atkinson-700-normal.ttf) format('truetype'); }
+@font-face { font-family: 'DCS Atkinson'; font-style: italic; font-weight: 700; font-display: swap; src: url(fonts/new-look/atkinson-700-italic.ttf) format('truetype'); }
+@font-face { font-family: 'DCS Didot'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/new-look/didot-400-normal.otf) format('opentype'); }
+@font-face { font-family: 'DCS Didot'; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts/new-look/didot-400-italic.otf) format('opentype'); }
+@font-face { font-family: 'DCS Didot'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/new-look/didot-700-normal.otf) format('opentype'); }
+@font-face { font-family: 'DCS Didot'; font-style: italic; font-weight: 700; font-display: swap; src: url(fonts/new-look/didot-700-italic.otf) format('opentype'); }
+@font-face { font-family: 'DCS Arimo'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/new-look/arimo-400-normal.ttf) format('truetype'); }
+@font-face { font-family: 'DCS Arimo'; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts/new-look/arimo-400-italic.ttf) format('truetype'); }
+@font-face { font-family: 'DCS Arimo'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/new-look/arimo-700-normal.ttf) format('truetype'); }
+@font-face { font-family: 'DCS Arimo'; font-style: italic; font-weight: 700; font-display: swap; src: url(fonts/new-look/arimo-700-italic.ttf) format('truetype'); }

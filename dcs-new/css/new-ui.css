@@ -1,0 +1,497 @@
+/* Digital Chant Stand · new look · DRAFT for review (prototype, 11 Nov 2026) */
+/* light (D220): the Daily Readings app's light palette (the requester's "Color Palette", page 2), with ONE exception by the requester's ruling: the text stays the near-black #1E2436, not the palette's #4F473A, for readability. #F8F6F1 ground; #EEE9DF header, footer and the service toolbar; #F3EADD the phone's menu bar; #FFFFFF cards (D222: pure white by the requester's ruling, not the palette's cool #F8F9FA); #E1D7CA hairlines and the selected pill; #4F473A secondary text, icons and menu labels; #B62226 headings and rubrics; #961A32 the wordmark and notices; #174985 links, buttons and what is selected; #CE9C2B focus and the current search match; borders #4F473A at 62 % (3:1, WCAG 1.4.11). */
+:root{--surface:#F8F6F1;--raised:#FFFFFF;--tint:#EEE9DF;--ink:#1E2436;--muted:#4F473A;--red:#B62226;--rubric:#B62226;--blue:#174985;--gold:#CE9C2B;--sel:#174985;--onsel:#F8F9FA;--rule:#E1D7CA;--edge:rgba(79,71,58,.62);--line:#E1D7CA;--sun:#F3EADD;--onblue:#F8F9FA;--hover:rgba(23,73,133,.08);--brand:#961A32;--logo:#961A32;--selbg:#E1D7CA;--seledge:#174985;--on:#174985;--bar:#EEE9DF;--bbar:#F3EADD;--fs:20px;--lh:1.6;--face:'Literata',Georgia,serif;--face-el:'Gentium Plus','Gentium Book Plus',Georgia,serif;--ui:'Source Sans 3',system-ui,sans-serif}
+/* dark (D218, D219): the Daily Readings app's dark palette only (the requester's "Color Palette", 17 Nov 2026): #0E1828 ground; #102840 header, cards, footer, phone menu; #234F74 hairlines and borders; #C0C5CD text, icons and menu labels; #F6F7F8 headings and rubrics (no red in dark); #9CC8EA links and primary buttons; #3A4957 pills, hover and bars; #E4BF5B what is selected (and notices); #FBF8C8 search matches. Text on a yellow or light-blue fill is the ground's blue (#C0C5CD on them is about 1:1). The kids' card tints are the one exception (no palette colours for their six kinds). In light, --sel is the blue, as before. */
+:root[data-theme=dark]{--surface:#0E1828;--raised:#102840;--bar:#102840;--bbar:#102840;--tint:#3A4957;--ink:#C0C5CD;--muted:#C0C5CD;--red:#F6F7F8;--rubric:#F6F7F8;--blue:#9CC8EA;--rule:#234F74;--edge:#234F74;--line:#234F74;--sun:#0E1828;--onblue:#0E1828;--hover:rgba(156,200,234,.16);--brand:#E4BF5B;--logo:#F6F7F8;--selbg:#3A4957;--seledge:#E4BF5B;--on:#E4BF5B;--gold:#E4BF5B;--sel:#E4BF5B;--onsel:#0E1828}
+:root[data-theme=dark] .ann,:root[data-theme=dark] .ann .x,:root[data-theme=dark] .ann .open,:root[data-theme=dark] .bell .dot,:root[data-theme=dark] .ann-it .tag.nw,:root[data-theme=dark] .skip{color:#0E1828}:root[data-theme=dark] .ann button:focus-visible{outline-color:#0E1828}:root[data-theme=dark] .svc-build .sw span{background:#F6F7F8}:root[data-theme=dark] .svc-build .sw[aria-checked=true] span{background:#0E1828} /* D219: QR cards and Ieratikon figures keep their white grounds in dark (a QR code must be dark on light to scan) */
+:root[data-theme=dark] .bbar a{color:var(--ink)}:root[data-theme=dark] .bbar a[aria-current=page]{color:var(--ink);background:var(--selbg);box-shadow:none}:root[data-theme=dark] .bbar a[aria-current=page] svg{color:var(--sel)}
+:root[data-theme=light][data-surface=vellum]{--surface:#F3EADD}:root[data-theme=light][data-surface=linen]{--surface:#EEE9DF}:root[data-theme=light][data-surface=paper]{--surface:#F8F9FA} /* D220: the reading surfaces in the palette's grounds; Parchment, the default, is the app's #F8F6F1 */
+:root[data-face=sans]{--face:'Inter',system-ui,sans-serif}
+/* D150: Greek text in the Greek font (Gentium Plus by default) whatever the style; the English fonts apply to the English text */
+.svc-text td.leftCell,.svc-text [lang=el],.gr[lang=el],.saints[lang=el]{font-family:var(--face-el)}
+*{box-sizing:border-box}html{background:var(--surface)}
+body{margin:0;background:var(--surface);color:var(--ink);font:400 16px/1.5 var(--ui);min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--blue)}button{font:inherit}:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+/* Seal per the Graphic Standards Manual: 48 px (40 px floor), clear space 0.25 × its height on every side, never over text, white file on dark grounds */
+.hdr{display:flex;align-items:center;gap:14px;padding:12px 20px;background:var(--bar);border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:5}
+.hdr img{width:48px;height:47px}.hdr img.seal-d{display:none}:root[data-theme=dark] .hdr img.seal-l{display:none}:root[data-theme=dark] .hdr img.seal-d{display:block}.wm{display:flex;flex-direction:column;text-decoration:none}
+.wm b{font:600 22px/24px 'Cormorant SC',Georgia,serif;letter-spacing:.04em;color:var(--logo)}.wm{min-width:0}@media(max-width:599px){.wm b{font-size:20px}} /* D216: the wordmark is the one line, Digital Chant Stand, beside the seal */
+.grow{flex-grow:1}.nav{display:flex;gap:4px}
+.nl{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;font:600 16px var(--ui);color:var(--blue);text-decoration:none;box-shadow:inset 0 -3px transparent}.nl:hover{background:var(--tint)}.nl[aria-current=page]{color:var(--ink);background:var(--selbg);box-shadow:inset 0 0 0 1px var(--seledge)}
+.wide-only{display:inline-flex}.narrow-only{display:none}@media(max-width:1099px){.wide-only{display:none!important}.menu>.narrow-only{display:block}}
+.wide600{display:inline-flex;flex-shrink:0}.menu>.narrow600{display:none}@media(max-width:599px){.wide600{display:none!important}.menu>.narrow600{display:block}}
+.menu .chk{display:inline-block;width:18px;height:18px;border:2px solid var(--edge);border-radius:4px;margin-right:10px;vertical-align:-3px}.menu [aria-checked=true] .chk{background:var(--sel);border-color:var(--sel)}
+html.bbar-hide .bbar{transform:translateY(100%)}.bbar{transition:transform .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 14px;border-radius:8px;font:700 15px var(--ui);text-decoration:none;cursor:pointer;white-space:nowrap;border:0}
+.pri{background:var(--blue);color:var(--onblue)} /* D239: no control uses the filled style any more; every button is outlined (.sec) */.sec{background:var(--raised);color:var(--blue);border:1px solid var(--edge);font-weight:600}.ghost{background:transparent;color:var(--blue);font-weight:600}
+.sm{min-height:36px;padding:0 10px;font-size:13.5px}
+.seg{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1px solid var(--edge);border-radius:10px;padding:3px;gap:2px;background:var(--raised)}
+.seg button{min-height:44px;padding:0 10px;border:0;border-radius:7px;background:transparent;font:600 15px var(--ui);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--sel);color:var(--onsel);font-weight:700}.seg.off{opacity:.45}.seg.off button{cursor:default}
+.k{font:600 12px/16px var(--ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tag{display:inline-flex;align-items:center;font:600 12.5px/16px var(--ui);letter-spacing:.04em;border-radius:999px;padding:4px 10px;border:1px solid var(--edge);color:var(--muted);background:var(--raised);width:fit-content}
+.card{background:var(--raised);border:1px solid var(--rule);border-radius:14px}
+main.page{flex-grow:1;width:100%;max-width:1180px;margin:0 auto;padding:18px 20px 90px}
+@media(min-width:600px){main.page{padding-bottom:40px}}
+.home{display:grid;grid-template-columns:1fr;gap:18px}@media(min-width:900px){.home{grid-template-columns:minmax(0,1fr) 400px}}
+h1.date{margin:2px 0 0;font:500 30px/38px var(--face)}.gr{font:400 15px/20px var(--face);color:var(--muted);margin:0}
+.saints{margin:0;font:400 18px/27px var(--face)}
+.rd{margin:0;display:flex;flex-direction:column;gap:2px;font-size:16px;line-height:24px}.rd div{display:flex;gap:8px}.rd dt{font-weight:700}.rd dd{margin:0}.rd a{font-weight:600}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto auto;gap:8px;align-items:center;padding:11px 0;border-top:1px solid var(--rule)}.row .btn.ico{display:inline-flex;align-items:center;gap:6px}@media(max-width:599px){.row{display:flex;flex-wrap:wrap;gap:6px}.row>div{flex:1 1 100%}.row .btn{flex:0 1 auto;padding:0 8px;font-size:14px;gap:5px}.row .btn.ico svg{width:16px;height:16px}} /* D162: Tutor · Builder · PDF · View on one row at 393 px */
+.sn{margin:0;font:700 17px/22px var(--ui)}
+.alb{display:flex;gap:12px;align-items:center}.cov{flex-shrink:0;display:block;border-radius:8px;overflow:hidden;box-shadow:0 2px 8px rgba(30,36,54,.25)}.cov img{display:block;width:72px;height:72px}
+.ann{display:flex;align-items:center;gap:12px;background:var(--brand);color:#F8F9FA;border-radius:12px;padding:0 6px 0 18px;min-height:56px;margin-bottom:18px}
+.ann b{font:700 12px/16px var(--ui);letter-spacing:.08em;text-transform:uppercase;opacity:.9}.ann .x{width:44px;height:44px;border:0;background:transparent;color:#F8F9FA;font-size:24px;cursor:pointer}
+.cal{display:flex;flex-direction:column;gap:4px;padding:10px 16px 12px}
+.cal .mh{display:flex;align-items:center;justify-content:space-between}.cal h2{margin:0;font:700 17px var(--ui)}
+.icb{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:8px;border:0;background:transparent;color:var(--blue);cursor:pointer}
+.wd{display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px 0;margin-top:4px}.wd span{font:700 12px/16px var(--ui);color:var(--muted);text-align:center}.wd span:first-child{color:var(--red)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);grid-auto-rows:minmax(40px,1fr)}
+.days>*{display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font:500 15px var(--ui);min-height:40px}
+.days>.sun{background:var(--sun)}.days>a.sun{color:var(--red);font-weight:700}.days>span.off{color:var(--edge)}
+.days>a .n{width:32px;height:32px;border-radius:16px;display:flex;align-items:center;justify-content:center}.days>a.sel .n{background:var(--sel);color:var(--onsel);font-weight:700}.days>a.today:not(.sel) .n{box-shadow:inset 0 0 0 2px var(--sel);font-weight:700}
+.footer{text-align:center;padding:14px;border-top:1px solid var(--rule);background:var(--bar);font:600 16px 'Cormorant SC',Georgia,serif;letter-spacing:.05em;color:var(--logo)}
+.bbar{display:none}
+@media(max-width:599px){.hdr .nav,.hdr .search{display:none}.bbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;height:72px;background:var(--bbar);border-top:1px solid var(--rule);z-index:5}
+.bbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;color:var(--muted);font:600 12.5px var(--ui)}.bbar a{margin:8px 6px;border-radius:10px}.bbar a[aria-current=page]{color:var(--ink);font-weight:700;background:var(--selbg);box-shadow:none}.bbar a[aria-current=page] svg{color:var(--sel)}}
+/* ---- the service ---- */
+/* D65: while reading, the site header scrolls away and the toolbar is the only sticky bar; the score pane sits under it (--tools-h is measured) */
+body[data-page=service] .hdr{display:none}body[data-page=service]{overflow-x:hidden;overflow-anchor:none}
+.svc-loading{margin:0;padding:28px 24px;font:400 16px/22px var(--ui);color:var(--muted)}
+.svc-tools{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;padding:6px 12px;background:var(--bar);border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:4}
+.svc-tools .back{display:inline-flex;align-items:center;min-width:44px;min-height:44px;padding:0 6px;border-radius:8px;color:var(--blue);font:600 15px var(--ui);text-decoration:none;white-space:nowrap}.svc-tools .back .chev{font-size:22px;line-height:1;margin-right:4px}
+.svc-tools .ttl{min-width:0;font:700 17px var(--ui);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* D90: the service name is the Index button; the panel drops from the bar */
+/* D95: one height (44 px) and one grammar in the bar: a caret marks a choice, a box an action, a bare icon a toggle */
+.ttlbtn,.ddbtn{display:inline-flex;align-items:center;gap:8px;flex:0 1 auto;min-width:0;height:44px;padding:0 12px 0 10px;border:1px solid var(--edge);border-radius:8px;background:var(--raised);color:var(--ink);cursor:pointer;font:700 17px var(--ui);white-space:nowrap}.ddbtn{font:600 15px var(--ui);flex-shrink:0}.ddbtn .lw{color:var(--muted);font-weight:600}.ddbtn .caret{color:var(--blue);font-size:12px}.ddbtn .short{display:none}.ddbtn:hover{background:var(--tint)}.ddbtn[aria-expanded=true]{background:var(--selbg);box-shadow:inset 0 0 0 1px var(--seledge)}
+.svc-tools .btn.sec{height:44px;min-height:44px;border-radius:8px;font:600 15px var(--ui)}
+.menu [role=menuitemradio][aria-checked=true] .chk{background:var(--sel);border-color:var(--sel)}.menu [role=menuitemradio] .chk{border-radius:50%}
+.morewrap{display:none}@media(max-width:599px){.morewrap{display:block}}.ttlbtn .ic{display:inline-flex;color:var(--blue)}.ttlbtn .idxword{color:var(--blue);white-space:nowrap}.ttlbtn .caret{color:var(--blue);font-size:12px}.ttlbtn:hover{background:var(--tint)}.ttlbtn[aria-expanded=true]{background:var(--selbg);box-shadow:inset 0 0 0 1px var(--seledge)}
+.svc-tools .grow2{flex:1 1 0}
+@media(max-width:599px){.ttlbtn{padding:0 6px;border:0;background:transparent}.ttlbtn .ttl,.ttlbtn .idxword,.ttlbtn .caret{display:none}}
+.svc-tools .tsz{display:inline-flex;flex-shrink:0}.svc-tools .tsz .icb{font:700 15px var(--ui);width:40px}
+.seg.lang{flex-shrink:0}.seg.lang .short{display:none}
+@media(max-width:1099px){.svc-tools .back .txt{display:none}.seg.lang.compact .long{display:none}.seg.lang.compact .short{display:inline}.seg.lang.compact button{padding:0 8px}}
+.svc-text h1.ph{display:none}@media(max-width:599px){.svc-tools .ttl{display:none}.svc-tools .icb.theme{display:none}.ddbtn .lw,.ddbtn .long{display:none}.ddbtn .short{display:inline}.ddbtn{padding:0 8px}.svc-tools .tsz .icb{width:36px}.svc-tools{padding:6px 5px;gap:3px}.seg.lang.compact button{padding:0 6px;font-size:14px}.svc-text h1.ph{display:block;margin:0;font:700 1.1em/1.3 var(--ui);color:var(--ink)}.svc-text{padding:14px 14px 100px}}
+.menuwrap{position:relative}.menu{position:absolute;right:0;top:calc(100% + 4px);min-width:200px;background:var(--raised);border:1px solid var(--edge);border-radius:10px;padding:6px;display:flex;flex-direction:column;box-shadow:0 8px 24px rgba(0,0,0,.18);z-index:8}.menu[hidden]{display:none}
+.menu>*{display:block;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:7px;background:transparent;text-align:left;font:600 15px/44px var(--ui);color:var(--ink);text-decoration:none;cursor:pointer}.menu>*:hover,.menu>*:focus-visible{background:var(--tint)}
+.svc-wrap{display:flex;flex-grow:1;min-height:0}
+.svc-text{flex:1 1 0;min-width:0;overflow-x:clip;overflow-wrap:anywhere;padding:20px 24px 100px;font:400 var(--fs)/var(--lh) var(--face);color:var(--ink)}.svc-text #biTable{width:100%;table-layout:fixed;border-collapse:collapse}
+.svc-text table{width:100%;max-width:1100px;margin:0 auto;border-collapse:collapse}
+.svc-text td{vertical-align:top;padding:0 18px 0 0;width:50%}.svc-text td.rightCell{padding:0 0 0 18px}
+html.lang-el .svc-text td.rightCell,html.lang-en .svc-text td.leftCell{display:none}html.lang-el .svc-text td,html.lang-en .svc-text td{width:100%;padding:0}
+.svc-text p{margin:0 0 .35em}.svc-text p.actor,.svc-text p.actorinaudible{color:var(--rubric);font:700 1em/1.35 var(--ui);margin:.5em 0 .15em}
+.svc-text p.dialog,.svc-text p.dialogzero,.svc-text p.prayer,.svc-text p.verse,.svc-text p.reading,.svc-text p.chant,.svc-text p.inaudible,.svc-text p.rubric,.svc-text p.actorinaudible{text-indent:1.25em}
+/* D62: all spoken text at one size; bold (D49) changes weight only. The DCS has dialogue at 95 % with a tighter line. */
+.svc-text p.dialog,.svc-text p.dialogzero,.svc-text p.dialogwithactor,.svc-text p.inaudible{font-size:1em;line-height:var(--lh)}.svc-text p.dialogzero{margin-bottom:0}.svc-text p.hymn{text-indent:0;margin-bottom:.5em}
+.svc-text p.hymn::first-letter,.svc-text p.chant::first-letter,.svc-text p.hymnlinefirst::first-letter,.svc-text p.heirmos::first-letter{float:left;font-size:2.4em;line-height:.82;padding:.04em .08em 0 0;color:var(--rubric);font-weight:400;font-family:inherit}
+.svc-text p.chant{text-indent:0}
+.svc-text p[class^=bmc_]:not(.bmc_collapse),.svc-text p[class^=emc_]:not(.emc_collapse),.svc-text p.sbparishname{display:none}
+/* D92: the DCS's collapsible sections (Memorial Service, additional petitions…): a centred control, hidden rows between */
+.svc-text tr[hidden]{display:none}
+.svc-text p.bmc_collapse,.svc-text p.emc_collapse{display:block;text-align:center;text-indent:0;font:600 .8em/1.3 var(--ui);color:var(--blue);margin:.4em 0 .8em;cursor:pointer;padding:6px 10px;border-radius:8px}.svc-text p.bmc_collapse:hover,.svc-text p.emc_collapse:hover,.svc-text p.bmc_collapse:focus-visible,.svc-text p.emc_collapse:focus-visible{background:var(--tint)}
+.svc-text p.bmc_collapse::before{content:'▸ ';font-size:.9em}.svc-text tr.clps-open p.bmc_collapse::before{content:'▾ '}.svc-text p.emc_collapse::before{content:'▴ ';font-size:.9em}
+.svc-text p.smallcenterboldred{color:var(--rubric);font:700 .7em/1.4 var(--ui);text-align:center;text-indent:0;margin:3px 0}
+.svc-text p.chapverse{color:var(--rubric);font:italic 400 .8em/1.4 var(--face);text-align:center;text-indent:0;margin:0}
+/* “I am”: my parts in bold (D49). Clergy = priest, deacon, bishop, hierarch, clergy; chanter or parishioner = choir, reader, people. */
+html[data-me=clergy] .svc-text [data-roles~=pr],html[data-me=clergy] .svc-text [data-roles~=de],html[data-me=clergy] .svc-text [data-roles~=bl],html[data-me=clergy] .svc-text [data-roles~=hi],html[data-me=clergy] .svc-text [data-roles~=cl],
+html[data-me=chanter] .svc-text [data-roles~=ch],html[data-me=chanter] .svc-text [data-roles~=re],html[data-me=chanter] .svc-text [data-roles~=pe]{font-weight:700}
+html[data-me=clergy] .svc-text p.dialogwithactor[data-roles~=ch],html[data-me=chanter] .svc-text p.dialogwithactor:not([data-roles~=ch]):not([data-roles~=re]):not([data-roles~=pe]){font-weight:400}
+/* D155: the actor labels follow "Put in bold": my labels stay bold, the other roles' labels go regular, so a priest or a chanter finds their parts at a glance; with No emphasis every label stays bold as today */
+html[data-me=clergy] .svc-text p.actor[data-roles]:not([data-roles~=pr]):not([data-roles~=de]):not([data-roles~=bl]):not([data-roles~=hi]):not([data-roles~=cl]),html[data-me=clergy] .svc-text p.actorinaudible[data-roles]:not([data-roles~=pr]):not([data-roles~=de]):not([data-roles~=bl]):not([data-roles~=hi]):not([data-roles~=cl]),html[data-me=clergy] .svc-text p.dialogwithactor[data-roles]:not([data-roles~=pr]):not([data-roles~=de]):not([data-roles~=bl]):not([data-roles~=hi]):not([data-roles~=cl]) span.actorwithdialog{font-weight:400}
+html[data-me=chanter] .svc-text p.actor[data-roles]:not([data-roles~=ch]):not([data-roles~=re]):not([data-roles~=pe]),html[data-me=chanter] .svc-text p.actorinaudible[data-roles]:not([data-roles~=ch]):not([data-roles~=re]):not([data-roles~=pe]),html[data-me=chanter] .svc-text p.dialogwithactor[data-roles]:not([data-roles~=ch]):not([data-roles~=re]):not([data-roles~=pe]) span.actorwithdialog{font-weight:400}
+.svc-text span.versiondesignation{white-space:nowrap}
+.svc-text p.actor::first-letter{font-size:118%}
+/* D70: the inline label (CHOIR:) is the same size and style as a block label (DEACON) */
+.svc-text span.actorwithdialog{display:inline-block;color:var(--rubric);font:700 1em/1.3 var(--ui)}.svc-text span.actorwithdialog::first-letter{font-size:118%}
+.svc-text p.greekmelody,.svc-text p.melody{color:var(--rubric);font:italic 400 .8em/1.4 var(--ui);text-align:center;margin:3px 0 0}
+.svc-text span.melody a,.svc-text p.greekmelody a{color:var(--rubric);text-decoration:underline dotted;text-underline-offset:3px;position:relative}
+.svc-text .mel{position:relative;display:inline-block}
+.svc-text span.versiondesignation{float:none;font:400 .55em/1 var(--ui);color:var(--muted);vertical-align:super;margin-left:.25em}
+.svc-text p.mode,.svc-text p.designation{color:var(--rubric);font:700 .95em/1.4 var(--ui);text-align:center;margin-top:.4em}.svc-text p.mixed{font:400 .95em/1.4 var(--ui);text-align:center;margin-top:.4em}
+.svc-text p.rubric{color:var(--rubric);font-style:italic;font-size:.9em}.svc-text p.inaudible{font-size:.95em}
+/* D63: the verse label (Στίχ. / Verse:) is a rubric element, red and bold as the DCS's span.boldred */
+.svc-text span.boldred{color:var(--rubric);font-weight:700}.svc-text p.verse{font-style:italic}.svc-text p.source,.svc-text p.source0{color:var(--muted);font-size:.75em}
+.svc-text p.dialog,.svc-text p.dialogwithactor,.svc-text p.reading,.svc-text p.chant{margin-bottom:.5em}
+.svc-text p.sb_pdf_cover_begin,.svc-text p.sb_pdf_cover_end,.svc-text p.sb_pdf_credits_begin,.svc-text p.sb_pdf_credits_end,.svc-text p.sb_logo,.svc-text p[class^=bkmrk]{display:none}
+.svc-text p[class^=sb_],.svc-text p.servicesourcestitle,.svc-text p.servicesourcessection,.svc-text p.servicesources,.svc-text p.break{display:none}
+.svc-text p.mixed.nl-rule,.svc-text p.mixed.nl-gen-title{display:none}.svc-text p.mixed.nl-sec{font-weight:700;letter-spacing:.03em;margin-top:1.1em}
+.svc-text .media-group{display:flex;justify-content:center;gap:6px;margin:0 0 4px;position:relative}
+.svc-text .media-group>a[data-jqm-dropdown]{display:inline-flex;align-items:center;justify-content:center;width:40px;height:36px;border-radius:6px;color:var(--blue);opacity:.85;text-decoration:none}
+.svc-text .media-group>a[data-jqm-dropdown]:hover,.svc-text .media-group>a[aria-expanded=true]{opacity:1;background:var(--hover)}
+.svc-text .jqm-dropdown{display:none}.svc-text .jqm-dropdown.open{display:block;position:absolute;top:38px;left:50%;transform:translateX(-50%);z-index:3;background:var(--raised);border:1px solid var(--edge);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:4px;min-width:200px}
+.svc-text .jqm-dropdown ul{list-style:none;margin:0;padding:0}.svc-text .jqm-dropdown li a{display:flex;align-items:center;min-height:40px;padding:0 10px;border-radius:6px;font:600 14px var(--ui);text-decoration:none;color:var(--blue)}.svc-text .jqm-dropdown li a:hover{background:var(--tint)}
+.svc-text .mediaMenuItemId{display:none}.svc-text .mediaMenuItemPeople{font-weight:600}
+.score{display:none;flex:0 0 52%;min-width:0;flex-direction:column;border-left:1px solid var(--rule);background:var(--raised);position:sticky;top:var(--tools-h,60px);height:calc(100vh - var(--tools-h,60px))}
+html.score-open .score{display:flex}
+.score .sh{display:flex;align-items:center;gap:2px;padding:2px 4px 2px 14px;border-bottom:1px solid var(--rule)}.score .sh .icb{flex-shrink:0}.score .sh .icb[aria-pressed=true]{background:var(--tint)}.score .sh b{flex-grow:1;font:600 13px/18px var(--ui);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.score iframe{flex-grow:1;border:0;width:100%;background:#EEE9DF}:root[data-theme=dark] .score iframe{background:#102840}
+@media(max-width:899px){.svc-wrap{flex-direction:column}.score{position:fixed;left:0;right:0;top:auto;bottom:0;height:55vh;border-left:0;border-top:1px solid var(--rule);box-shadow:0 -8px 24px rgba(0,0,0,.18);z-index:6}
+@media(orientation:landscape){html.score-open .score{top:0;height:100vh}}}
+.score:fullscreen{height:100vh;width:100vw;top:0}html.score-full .score{position:fixed!important;inset:0!important;top:0!important;height:100vh!important;width:100vw!important;z-index:20;border:0}
+.player{display:none;position:fixed;left:0;right:0;bottom:0;z-index:7;background:var(--tint);border-top:1px solid var(--rule);padding:8px 14px;align-items:center;gap:12px}
+html.player-open .player{display:flex}.player b{font:700 13.5px var(--ui);flex-shrink:0;max-width:40%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.player audio{flex-grow:1;height:36px}
+@media(max-width:599px){html.player-open .player{bottom:72px}}
+/* ---- library / music ---- */
+.lib{display:grid;grid-template-columns:1fr;gap:16px}@media(min-width:900px){.lib{grid-template-columns:260px 280px minmax(0,1fr)}}
+.list button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;padding:0 10px;border:0;border-top:1px solid var(--line);background:transparent;text-align:left;cursor:pointer;font:500 15px/19px var(--ui);color:var(--ink)}
+.list button[aria-current=true]{background:var(--tint);font-weight:700}.list button .n{font-weight:400;color:var(--muted);font-size:13px}
+.hy{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:7px 2px;border-top:1px solid var(--rule)}.hy .hn{flex:1 1 220px;min-width:0;font:600 15px/20px var(--ui)}.chips{display:flex;flex-wrap:wrap;gap:6px;flex:0 1 auto}
+.mchip{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 12px 0 10px;border:1px solid var(--edge);border-radius:999px;background:var(--raised);color:var(--blue);font:600 14px/18px var(--ui);text-decoration:none;max-width:100%}.mchip .ic{display:inline-flex;align-items:center;color:var(--blue)}.mchip .ic svg{width:20px;height:auto}.mchip .nm{white-space:normal;overflow-wrap:anywhere}.mchip:hover{background:var(--tint)}
+.hh{display:grid;grid-template-columns:minmax(140px,1fr) 150px 170px 110px;gap:6px 10px;padding:6px 2px 4px;font:600 11.5px/14px var(--ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+
+.cell{display:flex;flex-direction:column;gap:4px;align-items:stretch}.cell .none{color:var(--edge);padding-left:8px}
+.sc{display:flex;align-items:center;justify-content:center;min-height:36px;padding:3px 8px;border-radius:8px;border:1px solid var(--edge);background:var(--raised);color:var(--blue);font:600 13px/15px var(--ui);text-decoration:none;text-align:center;cursor:pointer}
+.au{border-color:var(--blue);font-weight:700}
+.svch{display:flex;gap:8px;justify-content:space-between;align-items:center;width:100%;min-height:44px;padding:0 12px;border:0;background:var(--tint);border-radius:8px;font:700 15px var(--ui);color:var(--ink);cursor:pointer;text-align:left}
+.chip{min-width:44px;height:44px;padding:0 10px;border-radius:8px;border:1px solid var(--edge);background:var(--raised);color:var(--blue);font:600 15px var(--ui);cursor:pointer}.chip[aria-pressed=true]{background:var(--sel);color:var(--onsel);border-color:var(--sel)}
+.note{margin:0;font:400 13px/18px var(--ui);color:var(--muted)}
+.draft{font:600 10.5px/14px var(--ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:3px 12px;background:var(--tint);border-bottom:1px solid var(--rule);text-align:center}
+/* D76: Library and Music on phones: one column at a time, drill-down with Back. D152: inside a book the Sunday Orthros albums and the library heading step aside, so the list is at the top */
+@media(max-width:899px){main.lib-deep .albums-sec,main.lib-deep .lib-top{display:none}}
+.list button.stepback,button.stepback{display:none}
+@media(max-width:899px){.lib>.card{display:none!important}.lib[data-step="0"]>.card:nth-child(1),.lib[data-step="1"]>.card:nth-child(2){display:block!important}.lib[data-step="2"]>.card:nth-child(3){display:flex!important}.list button.stepback,button.stepback{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;margin:0 0 4px;border:0;border-top:0;background:transparent;color:var(--blue);font:600 15px var(--ui);cursor:pointer;text-align:left;width:auto}}
+/* previews inside Settings reuse the reading styles but must size to their content */
+.card.svc-text{flex:none;overflow:visible;padding:10px 16px}
+select.sel{height:44px;width:100%;min-width:0;padding:0 36px 0 10px;border:1px solid var(--edge);border-radius:8px;background:var(--raised) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23434A5A' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 12px center;color:var(--ink);font:600 15px var(--ui);appearance:none;-webkit-appearance:none}.selgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}@media(max-width:599px){.selgrid{grid-template-columns:minmax(0,1fr)}}
+/* D81: the eight Sunday Orthros albums */
+/* D84: eight compact rows, four across (two rows) from 1100 px, two across from 600 px; cover · mode · English Greek */
+.albums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 16px}@media(max-width:1099px){.albums{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:599px){.albums{grid-template-columns:minmax(0,1fr)}}
+.alb-card{display:flex;align-items:center;gap:10px;min-width:0;padding:4px 0}.alb-card .cov{flex:0 0 64px;width:64px;height:64px;border-radius:6px;overflow:hidden}.alb-card img{display:block;width:64px;height:64px;object-fit:cover}
+.alb-name{display:flex;flex-direction:column;flex:1 1 auto;min-width:0}.alb-name b{font:700 15px/18px var(--ui)}.alb-name span{font:400 13px/16px var(--face);color:var(--muted);white-space:nowrap}.alb-links{display:flex;gap:4px;flex-shrink:0}.alb-links .btn.sm{min-height:36px;padding:0 8px;font-size:13px}
+/* WCAG 2.5.8: text links that stand alone (readings, draft bar) reach 24 px tall */
+.rd dd a{display:inline-block;padding:2px 0;line-height:22px}.draft a{display:inline-block;padding:5px 0;line-height:14px}
+/* m11: skip link */
+.skip{position:absolute;left:8px;top:-60px;z-index:50;padding:10px 14px;background:var(--blue);color:#F8F9FA;border-radius:8px;font:700 15px var(--ui)}.skip:focus{top:8px}
+/* D86: the index of the service's parts: a drawer under the toolbar on wide screens, a sheet on phones */
+.svc-index{position:fixed;z-index:9;top:var(--tools-h,60px);left:8px;width:380px;max-width:calc(100% - 16px);max-height:calc(100vh - var(--tools-h,60px) - 12px);overflow:auto;background:var(--raised);border:1px solid var(--rule);border-top:0;border-radius:0 0 14px 14px;box-shadow:0 16px 36px rgba(0,0,0,.22);padding:6px 8px 10px;display:flex;flex-direction:column}.svc-index[hidden]{display:none}
+.svc-index .ih{display:flex;align-items:center;gap:4px;padding:4px 6px 4px 12px;border-bottom:1px solid var(--rule);margin-bottom:4px}.svc-index .ih b{flex:1 1 auto;min-width:0}.svc-index .ih .qrl{min-height:36px;padding:0 10px;font-size:14px;gap:6px}.svc-index .ih .qrl svg{width:18px;height:18px}.svc-index .ih .act{width:40px;height:40px}.svc-index .ih b{font:700 15px var(--ui)}
+.svc-index .ii{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:8px;background:transparent;text-align:left;font:600 15px/20px var(--ui);color:var(--ink);cursor:pointer}.svc-index .ii:hover,.svc-index .ii:focus-visible{background:var(--tint)}.svc-index .num{flex:0 0 26px;font:600 12px var(--ui);color:var(--muted)}
+.svc-text p[class^=bkmrk],.svc-text tr{scroll-margin-top:calc(var(--tools-h,60px) + 8px)}
+@media(max-width:599px){.svc-index{left:0!important;right:0;width:auto;max-width:none;max-height:70vh;border-radius:0 0 14px 14px}}
+.svc-index .ii.top{border-bottom:1px solid var(--rule);border-radius:8px 8px 0 0;margin-bottom:4px}
+.idx-top{margin:0 0 18px;padding:12px 14px 10px;font-family:var(--ui)}.idx-top h2{margin:0;font:700 16px/22px var(--ui);color:var(--ink)}.idx-top .ih2{display:flex;align-items:center;gap:4px;margin:0 0 6px}.idx-top .ih2 .sp{flex:1 1 auto}.idx-top .ih2 h2{flex:1 1 auto;min-width:0}.idx-top.noidx{padding:6px 10px}.idx-top.noidx .ih2{margin:0}.idx-top .ih2 .act{width:40px;height:40px}.idx-top .ih2 .qrl{min-height:36px;padding:0 10px;font-size:14px;gap:6px}.idx-top .ih2 .qrl svg{width:18px;height:18px}.idx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 12px}@media(max-width:599px){.idx-grid{grid-template-columns:minmax(0,1fr);grid-auto-flow:row!important;grid-template-rows:none!important}}.svc-text .idx-top .ii{display:flex;align-items:center;justify-content:flex-start;gap:10px;width:100%;min-height:44px;padding:0 10px;border:0;border-radius:8px;background:transparent;text-align:left;text-indent:0;font:600 15px/20px var(--ui);color:var(--ink)}.svc-text .idx-top .ii:hover,.svc-text .idx-top .ii:focus-visible{background:var(--tint)}.svc-text .idx-top .num{flex:0 0 26px;font:600 12px var(--ui);color:var(--muted)}
+/* D88: the link to the next service at the end */
+.next-svc{margin:56px auto 12px;max-width:560px;padding:0 4px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.next-svc .orn{display:flex;align-items:center;gap:14px;width:min(100%,300px);color:var(--rubric);margin:0 0 18px}.next-svc .orn::before,.next-svc .orn::after{content:'';flex:1 1 0;height:1px;background:currentColor;opacity:.35}.next-svc .orn svg{display:block;flex:none}
+.svc-text .next-svc p,.next-svc p{margin:0;text-indent:0;text-align:center}.next-svc .glory{font:italic 400 23px/1.35 var(--face);color:var(--ink)}.next-svc .end{margin-top:8px;font:600 12.5px/18px var(--ui);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.next-svc .go{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;max-width:440px;margin-top:28px;padding:14px 48px;border:1px solid var(--edge);border-radius:12px;background:var(--raised);color:var(--ink);text-decoration:none}.next-svc .go:hover{background:var(--tint)}.next-svc .go:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.next-svc .go .l1{font:700 16.5px/22px var(--ui);color:var(--blue)}.next-svc .go .l2{font:400 15px/21px var(--face);color:var(--muted)}.next-svc .go .ar{position:absolute;right:18px;top:50%;transform:translateY(-52%);font:400 28px/1 var(--ui);color:var(--blue)}
+.next-svc .el,.next-svc [lang=el]{font-family:var(--face-el)}html[lang=el] .next-svc .glory,html[lang=el] .next-svc .l2{font-family:var(--face-el)}
+.next-svc .app-row{display:flex;align-items:center;gap:14px;width:100%;max-width:440px;margin-top:30px;padding:12px 14px;border-radius:12px;text-align:left;text-decoration:none;color:var(--muted);font:400 14.5px/20px var(--ui)}.next-svc a.app-row:hover{background:var(--hover)}.next-svc a.app-row:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.next-svc .app-row .ic{display:block;flex:none;width:48px;height:48px;border-radius:11px;box-shadow:0 1px 3px rgba(0,0,0,.2)}:root[data-theme=dark] .next-svc .app-row .ic{box-shadow:0 0 0 1px var(--edge)}.next-svc .app-row .tx{min-width:0}.next-svc .app-row[data-store=both]{align-items:flex-start}.next-svc .app-row b{color:var(--blue);font-weight:700}
+.next-svc .app-row .st{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.next-svc .app-row .dl{display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:0 12px;border:1px solid var(--edge);border-radius:8px;background:var(--raised);color:var(--blue);font:700 14px/1 var(--ui);text-decoration:none;white-space:nowrap}.next-svc .app-row .dl:hover{background:var(--tint)}
+@media(max-width:599px){.next-svc{margin-top:44px}.next-svc .glory{font-size:21px}.next-svc .go{padding:13px 40px 13px 20px}.next-svc .go .ar{right:14px}.next-svc .app-row{padding:12px 6px}}
+/* Library link groups: the label takes the room its words need (up to 45 %), the buttons follow; one column on phones */
+.lgrp{display:flex;flex-direction:column;gap:8px;padding:10px 0;border-top:1px solid var(--rule)}.lgrp:first-of-type{border-top:0;padding-top:0}.lgrp .lbl{font:600 15px/20px var(--ui)}.lgrp.short{display:grid;grid-template-columns:fit-content(30%) minmax(0,1fr);gap:10px 14px;align-items:center}@media(max-width:599px){.lgrp.short{grid-template-columns:minmax(0,1fr)}}
+/* D93: About and Contact (the current site's text, restyled only) */
+.footer{display:flex;flex-direction:column;gap:6px;align-items:center}@media(max-width:599px){.footer{padding-bottom:calc(14px + 72px)}html.tplayer-open .footer{padding-bottom:calc(14px + 72px + var(--player-h,0px))}}.fnav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px}.fnav a{font:600 14px var(--ui);color:var(--blue);min-height:24px;display:inline-flex;align-items:center}
+.nl2{font-weight:500}
+.content-page{padding:18px 22px;max-width:860px;font:400 16px/1.55 var(--ui);color:var(--ink)}.content-page p{margin:0 0 .8em}.content-page .logoleft{display:none}.content-page img{max-width:100%;height:auto}.content-page p.title{font:700 20px/26px var(--ui);margin:0 0 .6em}.content-page .goared{color:var(--red)}.content-page .blue{color:var(--blue)}.content-page a{color:var(--blue)}
+/* D94: audio disclaimer in the player */
+.player .pnote{font:400 12px/16px var(--ui);color:var(--muted);flex-basis:100%}@media(min-width:900px){.player{flex-wrap:wrap}}
+.content-page p.ministry{font:600 17px/24px var(--ui);margin:0 0 1em}
+/* D112: in-page search */
+.svc-search{position:fixed;z-index:9;left:8px;width:420px;max-width:calc(100% - 16px);display:flex;align-items:center;gap:4px;padding:6px 8px;background:var(--raised);border:1px solid var(--rule);border-top:0;border-radius:0 0 14px 14px;box-shadow:0 16px 36px rgba(0,0,0,.22)}.svc-search[hidden]{display:none}
+.svc-search .sin{flex:1 1 auto;min-width:0;height:44px;padding:0 12px;border:1px solid var(--edge);border-radius:8px;background:var(--surface);color:var(--ink);font:500 16px var(--ui)}.svc-search .sst{font:600 13px var(--ui);color:var(--muted);white-space:nowrap;min-width:52px;text-align:center}.svc-search .icb{width:40px;font-size:12px}
+@media(max-width:599px){.svc-search{left:0!important;right:0;width:auto;max-width:none;border-radius:0 0 14px 14px}}
+.svc-text mark.hl{background:rgba(206,156,43,.35);color:inherit;border-radius:3px;padding:0 1px}.svc-text mark.hl.cur{background:var(--gold);outline:2px solid var(--gold)}:root[data-theme=dark] .svc-text mark.hl{background:#FBF8C8;color:#0E1828}:root[data-theme=dark] .svc-text mark.hl.cur{background:#E4BF5B;color:#0E1828}
+/* ---------- Service Builder in the new look (D116): the Build sheet drops from the bar like the Index (D90); caret = choice, box = action (D95) ---------- */
+.svc-build{position:fixed;z-index:9;top:var(--tools-h,60px);left:8px;width:460px;max-width:calc(100% - 16px);max-height:calc(100vh - var(--tools-h,60px) - 12px);display:flex;flex-direction:column;background:var(--raised);border:1px solid var(--rule);border-top:0;border-radius:0 0 14px 14px;box-shadow:0 16px 36px rgba(0,0,0,.22);font-family:var(--ui);color:var(--ink)}.svc-build[hidden]{display:none}
+.svc-build .bh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 6px 6px 14px;border-bottom:1px solid var(--rule);flex-shrink:0}.svc-build .bh b{font:700 16px/20px var(--ui);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.svc-build .bb{overflow:auto;padding:10px 14px 12px;display:flex;flex-direction:column;gap:16px;-webkit-overflow-scrolling:touch}
+.svc-build .bg{display:flex;flex-direction:column;gap:4px}.svc-build .k{margin:0 0 2px}
+.svc-build .typ{display:flex;flex-direction:column;gap:6px;margin-bottom:2px}.svc-build .typ .seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:2px}.svc-build .typ .seg a,.svc-build .typ .seg button{min-height:44px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--ink);font:600 15px var(--ui);border-radius:7px;padding:0 8px;text-align:center}.svc-build .typ .seg a:hover{background:var(--tint)}
+.svc-build .row2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;min-height:52px;padding:6px 0;border-top:1px solid var(--line)}.svc-build .row2:first-of-type{border-top:0}.svc-build .row2.sub{padding-left:18px}.svc-build .row2[aria-disabled=true]{opacity:.45}
+.svc-build .on{font:600 16px/20px var(--ui);color:var(--ink)}.svc-build .od{grid-column:1;margin:0;font:400 13.5px/18px var(--ui);color:var(--muted)}
+.svc-build .sw{grid-row:1/span 2;grid-column:2;width:52px;height:32px;border-radius:999px;border:0;padding:3px;box-sizing:border-box;display:flex;align-items:center;cursor:pointer;background:var(--edge);justify-content:flex-start;flex-shrink:0}.svc-build .sw span{width:26px;height:26px;border-radius:50%;background:#F8F9FA;display:block;box-shadow:0 1px 2px rgba(0,0,0,.25)}.svc-build .sw[aria-checked=true]{background:var(--on);justify-content:flex-end} /* D183: an enabled switch is green (5.4:1 light, 3.2:1 dark against the knob); buttons stay blue */.svc-build .sw:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.svc-build .choice{display:flex;flex-direction:column;gap:4px;padding:8px 0;border-top:1px solid var(--line)}.svc-build .choice .seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}.svc-build .choice .seg button{min-height:44px;padding:0 8px;font-size:15px}
+.svc-build .selgrid{gap:8px}.svc-build .note{margin:0}
+.svc-build .bf{position:sticky;bottom:0;background:var(--raised);border-top:1px solid var(--rule);padding:10px 14px 12px;display:flex;flex-direction:column;gap:8px;flex-shrink:0;border-radius:0 0 14px 14px}.svc-build .bf .acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.svc-build .bf .btn{min-height:44px;height:44px;padding:0 14px;font:700 15px var(--ui);border-radius:8px}.svc-build .bf .btn[disabled]{opacity:.45;cursor:default}.svc-build .bf .pin{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.svc-build .bf .pin .sel{width:auto;min-width:140px;height:44px}.svc-build .bf .pin .pair{display:inline-flex;align-items:center;gap:8px}.svc-build .bf .btn.ico svg{width:18px;height:18px}.svc-build .bf .st{font:600 13.5px var(--ui);color:var(--muted);flex-grow:1;min-width:120px}
+.svc-build .btn.sec{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 14px;border:1px solid var(--edge);border-radius:8px;background:var(--raised);color:var(--blue);font:600 15px var(--ui);text-decoration:none;cursor:pointer}.svc-build .btn.pri{display:inline-flex;align-items:center;justify-content:center;padding:0 16px;border:0;border-radius:8px;background:var(--blue);color:var(--onblue);font:700 15px var(--ui);cursor:pointer}
+@media(max-width:599px){.svc-build{left:0!important;right:0;width:auto;max-width:none;border-radius:0 0 14px 14px;max-height:calc(100vh - var(--tools-h,60px))}.svc-build .bf .btn{padding:0 10px;font-size:14px}}
+.svc-text tr.sb-parish td{background:transparent}
+.svc-tools .btn.sec[aria-expanded=true]{background:var(--selbg);box-shadow:inset 0 0 0 1px var(--seledge)}
+/* ---------- Print (D111, D116): the service as the page prints it, in the "Print in" language; running header from a repeated table head ---------- */
+thead.prnhead{display:none}
+@media print{
+  html,body{background:#fff!important;color:#000!important}
+  .draft,.hdr,.bbar,.footer,.svc-tools,.svc-index,.svc-search,.svc-build,.score,.player,.idx-top,.next-svc,.ann,.media-group,.jqm-dropdown,.svc-text h1.ph,.skip{display:none!important}
+  .svc-wrap{display:block}.svc-text{padding:0;overflow:visible;font-size:11pt;line-height:1.35;color:#000;max-width:none}
+  .svc-text #biTable{width:100%;table-layout:fixed;border-collapse:collapse}.svc-text td.leftCell,.svc-text td.rightCell{vertical-align:top;padding:0 10pt 0 0}
+  .svc-text tr{break-inside:auto;page-break-inside:auto}.svc-text td{break-inside:auto}.svc-text p{orphans:3;widows:3}.svc-text tr:has(> td > p.actor:only-child),.svc-text tr:has(> td > p.actorinaudible:only-child),.svc-text tr:has(> td > p.designation:only-child),.svc-text tr:has(> td > p.mixed:only-child){break-after:avoid;page-break-after:avoid}.svc-text p.hymn::first-letter,.svc-text p.heirmos::first-letter,.svc-text p.chant::first-letter,.svc-text p.hymnlinefirst::first-letter{float:none;font-size:inherit;padding:0;color:inherit}
+  thead.prnhead{display:table-header-group}thead.prnhead td{font:600 9pt var(--ui);color:#444;border-bottom:1px solid #888;padding:0 0 4pt;text-align:center}
+  html[data-print=el] .svc-text td.rightCell,html[data-print=en] .svc-text td.leftCell{display:none!important}
+  html[data-print=el] .svc-text td.leftCell,html[data-print=en] .svc-text td.rightCell{display:block!important;width:auto;padding:0}
+  html[data-print=el] .svc-text #biTable,html[data-print=en] .svc-text #biTable{display:block;column-count:2;column-gap:24pt;column-fill:auto}html[data-print=el] .svc-text tbody,html[data-print=en] .svc-text tbody,html[data-print=el] .svc-text tr,html[data-print=en] .svc-text tr{display:block}html[data-print=el] thead.prnhead,html[data-print=en] thead.prnhead{display:block;column-span:all}
+  .svc-text [data-roles]{font-weight:inherit}html[data-me=chanter] .svc-text [data-roles~=ch],html[data-me=chanter] .svc-text [data-roles~=re],html[data-me=chanter] .svc-text [data-roles~=pe],html[data-me=clergy] .svc-text [data-roles~=pr],html[data-me=clergy] .svc-text [data-roles~=de],html[data-me=clergy] .svc-text [data-roles~=bl],html[data-me=clergy] .svc-text [data-roles~=hi],html[data-me=clergy] .svc-text [data-roles~=cl]{font-weight:700}
+  /* D158: the Build sheet's Font choice for the printout */
+  html[data-print-face=sans] .svc-text,html[data-print-face=sans] .svc-text td.leftCell,html[data-print-face=sans] .svc-text [lang=el]{font-family:'Inter',system-ui,sans-serif}html[data-print-face=serif] .svc-text{font-family:var(--face-serif,'Literata',Georgia,serif)}
+  @page{margin:16mm 14mm}
+}
+.svc-build .typ .seg button[aria-pressed=true]{color:var(--onsel)}
+/* wide screens: the sheet docks beside the text, in the score's slot, so the service is seen changing as options are applied */
+@media(min-width:1100px){.svc-build{position:sticky;top:var(--tools-h,60px)!important;left:auto!important;max-height:none!important;height:calc(100vh - var(--tools-h,60px));flex:0 0 440px;width:440px;border:0;border-left:1px solid var(--rule);border-radius:0;box-shadow:none;z-index:4}.svc-build .bf{border-radius:0}}
+/* the Build sheet: name fields of the ordinations, the relics list, the celebrant row */
+.svc-build .names{grid-column:1/span 2;display:flex;flex-direction:column;gap:6px;padding:4px 0 6px}.svc-build .names[hidden]{display:none}
+.svc-build input.txt{height:44px;width:100%;min-width:0;padding:0 12px;border:1px solid var(--edge);border-radius:8px;background:var(--surface);color:var(--ink);font:500 15px var(--ui)}
+.svc-build .relics{display:flex;flex-direction:column;gap:2px;margin:2px 0}.svc-build .rl{display:flex;align-items:center;gap:10px;min-height:44px;font:600 15px var(--ui);color:var(--ink);cursor:pointer}.svc-build .rl input{width:22px;height:22px;margin:0;accent-color:var(--blue)}
+.svc-build .row2 > select.sel{grid-column:1/span 2}
+/* D182: the sheet re-reasoned: Service Builder brands the header, the printing choices are the Output group, one pinned row of four actions, PDF ▾ opens upward */
+.svc-build .bh{align-items:flex-start;padding:8px 6px 8px 14px}.svc-build .bh .bt{min-width:0;display:flex;flex-direction:column;gap:1px}.svc-build .bh .bt .k{margin:0}.svc-build .bh b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.svc-build .row2.orow{grid-template-columns:minmax(0,1fr) auto}.svc-build .row2.orow > select.sel{grid-column:2;width:auto;min-width:150px;max-width:62%;height:44px}
+.svc-build .bf{padding:8px 10px 10px;gap:6px}.svc-build .bf .acts{flex-wrap:nowrap;gap:6px}.svc-build .bf .st{min-width:0}.svc-build .bf .st:empty{display:none}
+.btn.ibtn{width:44px;min-width:44px;padding:0!important;justify-content:center}.btn.ibtn svg{width:20px;height:20px}.btn.pdfm .car{font-size:12px;margin-left:4px}
+.menuwrap.pdfwrap .menu{top:auto;bottom:calc(100% + 6px);left:0;right:auto;min-width:240px}
+.sb-strip .btn.ibtn{min-height:40px;height:40px;width:40px;min-width:40px}
+@media(max-width:599px){.svc-build .bf .menuwrap.pdfwrap,.sb-strip .menuwrap.pdfwrap{position:static}.svc-build .bf .menuwrap.pdfwrap .menu{left:10px;right:10px;min-width:0}.sb-strip .menuwrap.pdfwrap .menu{left:8px;right:8px;min-width:0}} /* D182: on phones the PDF menu spans the sheet or the strip, never past the edge */
+/* the Digital Ieratikon: inserted rows look like the page's own rubrics and texts; review mode outlines them with their ids */
+.svc-text p.ier-note{font-size:0.72em;margin-top:2px}
+.svc-text .ier-banner{margin:8px 0 12px;padding:10px 14px;border:1px solid var(--rubric);border-radius:8px;font:600 14px/20px var(--ui);color:var(--rubric);background:var(--surface)}
+html[data-ier-review] .svc-text tr.ier td{outline:1px dashed var(--rubric);outline-offset:-2px}
+html[data-ier-review] .svc-text tr.ier td.rightCell{position:relative}
+html[data-ier-review] .svc-text tr.ier td.rightCell::after{content:attr(data-ier);position:absolute;right:4px;top:0;font:600 10px/14px var(--ui);color:var(--rubric);opacity:.75}
+.footer .ver{font:600 12px/16px var(--ui);letter-spacing:.04em;opacity:.8;text-align:center}.footer .ver a{color:inherit;display:inline-block;padding:4px 0;line-height:16px;text-decoration:underline;text-underline-offset:2px}
+/* the Digital Ieratikon: figures and videos under a rubric (D124); the ranks control (D123) */
+.svc-text figure.ier-fig{margin:6px 0 10px}.svc-text figure.ier-fig img{display:block;max-width:100%;height:auto;border:1px solid var(--edge);border-radius:6px;background:#fff}.svc-text figure.ier-fig figcaption{font:500 13px/18px var(--ui);color:var(--rubric);margin-top:4px}
+.svc-text p.ier-video{margin:4px 0 8px}.svc-text p.ier-video a{font:600 14px var(--ui)}
+.seg.multi{display:flex;flex-wrap:wrap}.seg.multi button{flex:1 1 auto}
+/* D129: spoken text in a low voice is black everywhere (the classic site's convention); the rule above sets it */
+/* D130: version and translator numbers and the key at the end */
+.svc-text sup.ier-vn{font:600 .62em/1 var(--ui);color:var(--rubric);vertical-align:super;margin-left:2px}
+html[data-book] .svc-text span.versiondesignation .key{display:none}
+/* D131 as amended by D200: in the clergy's book the bold parts follow "Put in bold" as everywhere (the rules under D49); rubrics and notes stay red italic, never bold */
+html[data-book] .svc-text p.rubric,html[data-book] .svc-text p.ier-note{font-weight:400}
+/* ---------- Music Tutor (file 21; D135–D140): a practice list that is the playlist; light and dark through the same tokens (D60) ---------- */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tutor-wrap{display:flex;flex-grow:1;min-height:0}
+.tutor{flex:1 1 0;min-width:0;max-width:1180px;margin:0 auto;padding:14px 20px 120px;font-family:var(--ui);color:var(--ink)}
+html.tplayer-open .tutor{padding-bottom:calc(var(--player-h,160px) + 32px)}
+.thead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.thead .back{display:inline-flex;align-items:center;min-height:44px;padding:0 8px 0 2px;border-radius:8px;color:var(--blue);font:600 15px var(--ui);text-decoration:none;white-space:nowrap}.thead .back .chev{font-size:22px;line-height:1;margin-right:4px}
+.thead .tt{display:flex;flex-direction:column;min-width:0}.thead h1{margin:0;font:500 28px/34px var(--face);color:var(--ink);overflow-wrap:anywhere}
+.sbm{display:flex;gap:10px;align-items:flex-start;margin:0 0 12px;padding:10px 14px;border:1px solid var(--rule);border-radius:12px;background:var(--raised);font:400 14px/20px var(--ui);color:var(--ink)}.sbm .ic{display:inline-flex;color:var(--red);flex-shrink:0;margin-top:1px}.sbm .txt{min-width:0}.sbm a{font-weight:700;color:var(--blue);white-space:nowrap;display:inline-block;padding:2px 0;line-height:20px}
+.tsunday{padding:12px 16px;margin:0 0 12px}
+.tbar{position:sticky;top:var(--tools-h,60px);z-index:4;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0;background:var(--surface);border-bottom:1px solid var(--rule)}
+.tbar .playall{min-height:44px;padding:0 14px 0 10px;position:relative}.tbar .playall svg{width:20px;height:20px}
+.tbar .seg.lang.compact .long{display:none}.tbar .seg.lang.compact .short{display:inline}.tbar .seg.lang.compact button{padding:0 8px}@media(min-width:900px){.tbar .seg.lang.compact .long{display:inline}.tbar .seg.lang.compact .short{display:none}.tbar .seg.lang.compact button{padding:0 12px}}
+.thide{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.thide .lbl{font:600 13.5px var(--ui);color:var(--muted);white-space:nowrap}.thide .chip{font-size:14px}
+.tcount{margin:8px 0 4px}@media(max-width:599px){body[data-page=tutor] .hdr{position:static}.tbar{position:static}.sbm{font-size:13.5px;line-height:19px;padding:8px 12px}}
+.tsec{margin:0 0 6px;scroll-margin-top:var(--tbar-h,120px)}.tsech{position:sticky;top:var(--tbar-h,120px);z-index:3;margin:6px 0 0;padding:8px 2px 6px;background:var(--surface);font:700 14px/18px var(--ui);letter-spacing:.02em;color:var(--red);border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+.trow{display:flex;flex-direction:column;gap:8px;padding:10px 8px 12px;border-bottom:1px solid var(--line);border-left:3px solid transparent;border-radius:0 8px 8px 0}
+.trow.off{opacity:.85}.trow[aria-current=true]{background:var(--selbg);border-left-color:var(--gold)}.trow.playing{border-left-color:var(--red)}
+.tti{display:flex;flex-direction:column;gap:2px;min-width:0}.tn{margin:0;font:600 16px/22px var(--ui);color:var(--ink);overflow-wrap:anywhere}.tdet{margin:0;font:400 13.5px/18px var(--ui);color:var(--muted)}
+.tb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;position:relative}.tb .lt{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:26px;border-radius:6px;font:700 11.5px var(--ui);letter-spacing:.04em;color:var(--muted);border:1px solid var(--rule);background:var(--raised)}
+.tb .btn.sm{min-height:44px;padding:0 12px;font-size:14px}.tb .btn.ico .ic{display:inline-flex;align-items:center}.tb .btn.ico .ic svg{width:20px;height:auto}.tb .tplay svg{width:18px;height:18px}
+.tb .none,.tb .chk{font:400 13.5px/20px var(--ui);color:var(--muted);padding:0 4px}
+.tmenu{left:0;right:auto;top:calc(100% + 4px);min-width:220px;max-width:min(360px,calc(100vw - 32px))}.tmenu .k{margin:4px 12px 2px;min-height:0;line-height:16px}.tmenu [role=menuitem]{white-space:normal;line-height:1.3;padding:10px 12px}.tmenu .note{min-height:0;line-height:18px;padding:4px 12px 6px}
+/* the player: fixed at the foot, above the phone bottom bar; the score sheet moves up to sit on it on narrow screens */
+.tplayer{display:none;position:fixed;left:0;right:0;bottom:0;z-index:7;background:var(--tint);border-top:1px solid var(--rule);padding:8px 14px 10px;flex-direction:column;gap:4px;font-family:var(--ui);color:var(--ink)}
+html.tplayer-open .tplayer{display:flex}@media(max-width:599px){html.tplayer-open .tplayer{bottom:72px}html.bbar-hide.tplayer-open .tplayer{bottom:0}}
+.prow1{display:flex;align-items:center;gap:8px;min-width:0}.pmeta{display:flex;flex-direction:column;min-width:0;flex:1 1 auto}.ptitle{font:700 15px/20px var(--ui);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.psub{font:400 13px/16px var(--ui);color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pskip{font:600 12.5px var(--ui);color:var(--rubric);white-space:nowrap}
+.prow2{display:flex;align-items:center;gap:8px}.tprog{flex:1 1 auto;min-width:0;height:28px;accent-color:var(--blue);margin:0}.tm{font:600 12.5px var(--ui);color:var(--muted);min-width:36px;text-align:center;font-variant-numeric:tabular-nums}
+.prow3{display:flex;align-items:center;justify-content:center;gap:6px}
+.pb{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px;border:1px solid transparent;background:transparent;color:var(--blue);cursor:pointer;font:700 13.5px var(--ui)}.pb:hover{background:var(--hover)}.pb.big{width:56px;height:56px;border-radius:28px;background:var(--raised);color:var(--blue);border:1px solid var(--edge)}.pb.big svg{width:26px;height:26px}
+.pb.tog[aria-pressed=true]{background:var(--selbg);border-color:var(--seledge);color:var(--ink)}
+/* D153: Share next to the name (day, service, Tutor); the copied-link notice */
+.share{flex-shrink:0}.btn.share svg{width:18px;height:18px}.shared{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:6px;background:var(--selbg);color:var(--ink);font:600 12.5px/18px var(--ui);white-space:nowrap}
+.phrow{display:none;align-items:center;gap:6px;margin:0 0 .6em}.phrow h1.ph{margin:0;flex:1 1 auto;min-width:0}@media(max-width:599px){.phrow{display:flex}}
+.thead .trow1{display:flex;align-items:center;gap:6px;min-width:0}.thead .trow1 h1{min-width:0}
+.tplayer .pnote{display:none}@media(min-width:900px){.tplayer{padding:8px 24px 10px}.prow1,.prow2,.prow3{max-width:1100px;width:100%;margin:0 auto}.tplayer .pnote{display:block;text-align:center;font-size:12px}}
+@media(max-width:899px){html.tplayer-open .score{bottom:var(--player-h,0px)}}@media(max-width:599px){html.tplayer-open .score{bottom:calc(var(--player-h,0px) + 72px)}}
+@media(min-width:900px){body[data-page=tutor] .score{top:var(--tools-h,60px);height:calc(100vh - var(--tools-h,60px))}}
+/* Settings: the ranked contributor lists (D137) */
+.rank{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}.rank[hidden]{display:none}.rk{display:flex;align-items:center;gap:8px;min-height:48px;padding:2px 4px;border-top:1px solid var(--line)}.rk .rn{flex:0 0 26px;font:600 12px var(--ui);color:var(--muted);text-align:right}.rk .rname{flex:1 1 auto;min-width:0;font:600 15px/20px var(--ui);overflow-wrap:anywhere}.rk .icb{border:1px solid var(--edge);font-size:14px;flex-shrink:0}.rk .icb[disabled]{opacity:.35;cursor:default}.rk.acts{justify-content:flex-end;border-top:1px solid var(--rule)}
+/* D163: the Builder strip while previewing (fixed at the foot, above the phone bar; hidden while the sheet or the score is open) and the changed-row mark */
+.sb-strip{display:none;position:fixed;left:0;right:0;bottom:0;z-index:7;background:var(--tint);border-top:1px solid var(--rule);padding:6px 12px;align-items:center;gap:6px;flex-wrap:wrap;font-family:var(--ui)}
+html.sb-strip-on .sb-strip{display:flex}html.sb-strip-on.score-open .sb-strip,html.sb-strip-on.tplayer-open .sb-strip,html.sb-strip-on.player-open .sb-strip{display:none}
+@media(max-width:599px){html.sb-strip-on .sb-strip{bottom:72px}html.bbar-hide.sb-strip-on .sb-strip{bottom:0}}
+.sb-strip .lbl{font:700 12px/16px var(--ui);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-right:4px}.sb-strip .btn{min-height:40px;padding:0 10px;font-size:14px}@media(max-width:599px){.sb-strip{padding:6px 8px;gap:4px}.sb-strip .btn{padding:0 8px;font-size:13.5px;gap:4px}.sb-strip .st{flex-basis:100%;margin:0;font-size:12px}}.sb-strip .btn.ico svg{width:16px;height:16px}.sb-strip .st{font:600 12.5px/16px var(--ui);color:var(--muted);margin-left:auto}
+html.sb-strip-on .svc-text{padding-bottom:150px}
+.svc-text tr.sb-changed td{animation:sbfade 4.5s ease-out forwards}
+@keyframes sbfade{0%,60%{box-shadow:inset 0 0 0 2px var(--gold);background:var(--selbg)}100%{box-shadow:inset 0 0 0 0 transparent;background:transparent}}
+@media (prefers-reduced-motion:reduce){.svc-text tr.sb-changed td{animation:none;box-shadow:inset 0 0 0 2px var(--gold);background:var(--selbg)}}
+@media print{.sb-strip{display:none!important}}
+
+/* D165: the font rows in Settings, serif and sans groups of one preference */
+.fontrow{display:flex;gap:10px;flex-wrap:wrap}.fontrow .grp{display:flex;flex-direction:column;gap:4px;flex:1 1 200px;min-width:0}.fontrow .cap{font:600 12px/14px var(--ui);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+/* D166: each font button shows its name and a sample word in that face */
+.fontrow .seg button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:6px 8px}.fontrow .smp{font-size:12px;line-height:1.2;font-weight:400;color:var(--muted);white-space:nowrap}.fontrow button[aria-pressed=true] .smp{color:var(--onsel);opacity:.85}
+.fontrow .fn{font-size:11px;line-height:0;margin-left:2px;color:var(--blue);text-decoration:underline;cursor:pointer}.fontrow button[aria-pressed=true] .fn{color:var(--onsel)}#fnote1:focus,#fnote2:focus{outline:2px solid var(--gold);outline-offset:2px;border-radius:4px}
+/* D169: the Service Builder's Font on screen, for this service only (print keeps data-print-face) */
+html[data-sb-face=sans] .svc-text,html[data-sb-face=sans] .svc-text td.leftCell,html[data-sb-face=sans] .svc-text [lang=el]{font-family:'Inter',system-ui,sans-serif}html[data-sb-face=serif] .svc-text{font-family:var(--face-serif,'Literata',Georgia,serif)}
+/* D170: Show QR */
+.qr-dlg{position:fixed;inset:0;z-index:40;background:rgba(20,24,36,.72);display:flex;align-items:center;justify-content:center;padding:16px}
+.qr-card{position:relative;background:#fff;color:#1E2436;border-radius:16px;padding:18px 18px 16px;max-width:min(92vw,560px);display:flex;flex-direction:column;gap:10px;align-items:center;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.qr-card .x{position:absolute;top:4px;right:4px;color:#174985}
+.qr-card .ti{margin:0 36px;font:700 17px/22px var(--ui);text-align:center}
+.qr-card .qr svg{display:block;width:min(80vw,56vh,460px);height:auto;shape-rendering:crispEdges}
+.qr-card .u{margin:0;font:400 13px/18px var(--ui);color:#4F473A;text-align:center;word-break:break-all}
+.qr-card .hint{margin:0;font:400 14px/19px var(--ui);color:#4F473A;text-align:center}
+.qr-card .btn.sec{background:#FFFFFF;color:#174985;border:1px solid rgba(79,71,58,.62)}
+@media print{.qr-dlg{display:none!important}}
+/* D172: the service header rows */
+.svc-text tr.nl-head p{text-indent:0;text-align:center;margin:0}
+.svc-text tr.nl-head p.nl-date{font:600 .8em/1.4 var(--ui);color:var(--muted);letter-spacing:.03em;text-transform:uppercase}
+.svc-text tr.nl-head p.nl-ref{font:400 .72em/1.45 var(--ui);color:var(--muted);margin-top:.15em}.svc-text tr.nl-head p.nl-syn{font-style:italic;margin-top:.35em}
+.svc-text tr.nl-head p.nl-title{font:700 1.3em/1.3 var(--ui);color:var(--rubric);margin:.55em 0 .4em}
+@media print{.svc-text tr.nl-head{display:none}}
+/* For kids (D187–D192, files 27 and 28): the children's layer of the Divine Liturgy. The Church's text keeps its size, its fonts and its red labels;
+   the layer is set in the interface face, in tinted cards, one label and one drawn icon per kind. "What to do" is its own purple card, never rubric-red (D191).
+   Contrast (measured): text on every card 12.3–12.6 : 1; labels 6.7–8.1 : 1; the hairline edge sets each card off the page. */
+:root{--k-listen:#E3EEE9;--k-listen-edge:#C3DACF;--k-scene-edge:#DCD1BD;--k-why-edge:#E6CDAE;--k-means-edge:#BED3E4;--k-ask-edge:#E9C6CD;--k-scene:#EEE7D9;--k-why:#F5E6D3;--k-means:#DCE8F1;--k-ask:#F7E3E6;--k-do:#ECE4F6;--k-do-ico:#5B3F8C;--k-do-edge:#D3C3EA;--k-lab:#434A5A;--k-edge:rgba(30,36,54,.10)}
+:root[data-theme=dark]{--k-listen:#1D2A26;--k-listen-edge:#2F4840;--k-scene-edge:#383C42;--k-why-edge:#483D31;--k-means-edge:#2F4252;--k-ask-edge:#4A333B;--k-scene:#24272B;--k-why:#2E2822;--k-means:#1F2A33;--k-ask:#2E2226;--k-do:#2A2336;--k-do-ico:#C9B4EC;--k-do-edge:#44385A;--k-lab:#C0C5CD;--k-edge:rgba(236,232,223,.10)}
+.svc-text tr.kid td.leftCell{display:none}.svc-text tr.kid td.rightCell{padding:0;width:100%}
+html.lang-el .svc-text tr.kid,html.lang-el .svc-text .ktop,html.lang-el .svc-text .kgloss{display:none} /* the layer is English until the Greek exists (D151) */
+.svc-text .kb{box-sizing:border-box;max-width:46em;margin:.45em 0 .65em;padding:10px 14px;border-radius:12px;border:1px solid var(--k-edge);font:400 calc(var(--fs)*.8)/1.45 var(--ui);color:var(--ink);text-indent:0;text-align:left;overflow-wrap:break-word}
+.svc-text .kb .kl{display:flex;align-items:center;gap:7px;margin:0 0 4px;font:700 calc(var(--fs)*.6)/1.25 var(--ui);letter-spacing:.06em;text-transform:uppercase;color:var(--k-lab)}
+.svc-text .kb .ki{display:inline-flex;flex:0 0 auto}.svc-text .kb .ki svg{width:20px;height:20px}
+.svc-text .kb .kp+.kp{margin-top:.4em}.svc-text .kb ul{margin:.3em 0 0;padding-left:1.25em}.svc-text .kb li{margin:.25em 0}.svc-text .kb .kih{font-weight:700;margin:.6em 0 .2em}
+.svc-text .kb.scene{background:var(--k-scene)}.svc-text .kb.scene .kx{font-style:italic}
+.svc-text .kb.why{background:var(--k-why)}.svc-text .kb.means{background:var(--k-means)}.svc-text .kb.ask{background:var(--k-ask)}
+.svc-text .kb.ask .kq{font:600 calc(var(--fs)*.9)/1.4 var(--face);font-family:var(--face-serif,'Literata',Georgia,serif)}
+.svc-text .kb.do{background:var(--k-do);border-color:var(--k-do-edge)}.svc-text .kb.do .kl{color:var(--k-do-ico)}
+.svc-text .kb.listen{background:var(--k-listen);border-color:var(--k-listen-edge)}.svc-text .kb.listen .kx{color:var(--ink)} /* D195: Listen for on its own shaded card */
+.svc-text .kb.prep,.svc-text .kb.today,.svc-text .kb.intro,.svc-text .kb.kgloss{background:var(--raised);border-color:var(--rule)}
+.svc-text details.kb>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:32px;margin:-2px 0}.svc-text details.kb>summary::-webkit-details-marker{display:none}
+.svc-text details.kb>summary .kl{margin:0;flex:1 1 auto}.svc-text details.kb>summary::after{content:'▾';font:400 14px var(--ui);color:var(--k-lab);flex:0 0 auto}.svc-text details.kb[open]>summary::after{content:'▴'}
+.svc-text details.kb[open]>summary{margin-bottom:6px}.svc-text details.kb>summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+.svc-text details.kb.today .ksum{font:400 calc(var(--fs)*.7)/1.3 var(--ui);color:var(--muted);text-transform:none;letter-spacing:0;text-align:right}
+.svc-text .kb.today dl{margin:0;display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:6px 14px}.svc-text .kb.today .kf{display:contents}.svc-text .kb.today dt{color:var(--muted)}.svc-text .kb.today dd{margin:0}
+.svc-text .kb.today .kfin dt,.svc-text .kb.today .kfin dd{grid-column:1/-1}.svc-text .kb.today .kblank{display:inline-block;width:min(12em,100%);height:1.1em;border-bottom:1px solid var(--edge)}
+@media(max-width:599px){.svc-text .kb.today dl{grid-template-columns:minmax(0,1fr)}.svc-text .kb.today dt{margin-top:4px}}
+.svc-text .kb .kin{box-sizing:border-box;width:100%;min-height:44px;margin-top:2px;padding:8px 10px;border:1px solid var(--edge);border-radius:8px;background:var(--raised);color:var(--ink);font:400 16px/1.3 var(--ui)}
+.svc-text .kb.kgloss dl{margin:0}.svc-text .kb.kgloss dt{font-weight:700;margin-top:.5em}.svc-text .kb.kgloss dd{margin:0}
+.svc-text .ktop{max-width:1100px;margin:0 auto 14px;display:flex;flex-direction:column;gap:2px}.svc-text .ktop .kb{max-width:none;margin:6px 0 0}
+.svc-text .kbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:var(--ui)}.svc-text .kbar .kbl{font:700 12px/16px var(--ui);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+.svc-text .kbar .kc{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--edge);background:var(--raised);color:var(--ink);font:600 14px/1 var(--ui);cursor:pointer}
+.svc-text .kbar .kc .ki svg{width:18px;height:18px}.svc-text .kbar .kc[aria-pressed=true]{background:var(--sel);border-color:var(--sel);color:var(--onsel)}.svc-text .kbar .kc:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.svc-text tr.kid .khd{font-family:var(--ui);text-indent:0;color:var(--blue)}.svc-text tr.kid .khd1{font:700 calc(var(--fs)*.7)/1.3 var(--ui);letter-spacing:.08em;text-transform:uppercase;margin:1.1em 0 .1em;padding-top:.5em;border-top:2px solid var(--blue)}
+.svc-text tr.kid .khd2{font:700 calc(var(--fs)*.8)/1.3 var(--ui);margin:.7em 0 .05em}
+.svc-text button.wd{display:inline;margin:0;padding:0;border:0;border-bottom:2px dotted var(--blue);background:none;color:inherit;font:inherit;line-height:inherit;cursor:pointer;text-align:inherit}.svc-text button.wd[aria-expanded=true]{background:var(--hover)}.svc-text button.wd:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.kpop{position:absolute;z-index:45;box-sizing:border-box;max-width:min(92vw,360px);padding:10px 14px;border:1px solid var(--edge);border-radius:12px;background:var(--raised);color:var(--ink);box-shadow:0 8px 28px rgba(0,0,0,.22);font:400 15px/1.45 'Source Sans 3',system-ui,sans-serif}.kpop b{display:block;margin-bottom:2px}.kpop:focus{outline:none}
+.kids-banner{max-width:1100px;margin:0 auto 10px;padding:8px 12px;border:1px dashed var(--k-do-ico);border-radius:8px;font:400 13px/1.4 var(--ui);color:var(--k-do-ico)}
+html[data-kids-review] .svc-text tr.kid td.rightCell{position:relative;outline:1px dashed var(--k-do-ico);outline-offset:-2px}html[data-kids-review] .svc-text tr.kid td.rightCell::after{content:attr(data-kid);position:absolute;right:4px;top:0;font:600 10px/14px var(--ui);color:var(--k-do-ico)}
+.row.row6{grid-template-columns:minmax(0,1fr) auto auto auto auto auto} /* D187: the Divine Liturgy's row carries For kids before View */
+@media print{.svc-text tr.kid,.svc-text .ktop,.svc-text .kgloss,.kpop,.kids-banner{display:none!important}} /* this build prints the service without the children's layer */
+@media (prefers-reduced-motion:reduce){.svc-text details.kb>summary::after{transition:none}}
+.svc-text p.ier-note b.ier-fn{font-weight:700}
+.svc-text p.ier-gone{display:none} /* D203: in the Ieratikon the page's own rubrics give way to the Ieratikon's */
+/* D199: Rubric_159a drawn, the Lamb's four pieces laid in a cross on the paten; rubric red in both themes (currentColor), letters upright as on the seal */
+.svc-text p.ier-cross{display:grid;grid-template-columns:repeat(3,minmax(0,2.5em));grid-template-rows:repeat(3,1.9em);gap:4px;justify-content:center;margin:4px 0 12px;padding:0;text-indent:0;font-style:normal}
+.svc-text p.ier-cross span{display:flex;align-items:center;justify-content:center;min-width:0;border:1.5px solid currentColor;border-radius:4px;text-indent:0;white-space:nowrap;font-style:normal;font-size:.92em;letter-spacing:.04em;line-height:1}
+.svc-text p.ier-cross .x1{grid-area:1/2}.svc-text p.ier-cross .x2{grid-area:2/1}.svc-text p.ier-cross .x3{grid-area:2/3}.svc-text p.ier-cross .x4{grid-area:3/2} /* D193: "Footnote:" after the cross, in bold; the note stays red and small */
+/* D195: the kids' cards span the whole width of the text, both languages or the one shown; the booklet's headings are invisible anchors for the kids' Index */
+.svc-text tr.kid .kb{max-width:none}.svc-text tr.kid.kid-head td{padding:0;height:0;line-height:0;font-size:0}.svc-text .kanchor{display:block;height:0}
+.svc-text .kb.today .ksum{margin:0 0 8px;font:600 calc(var(--fs)*.8)/1.35 var(--ui);color:var(--ink)}
+/* D196: every card's edge 2 px in a deeper shade of its own tint (the purple side bar withdrawn); the detective card's title in sentence case */
+.svc-text .kb{border-width:2px}.svc-text .kb.scene{border-color:var(--k-scene-edge)}.svc-text .kb.why{border-color:var(--k-why-edge)}.svc-text .kb.means{border-color:var(--k-means-edge)}.svc-text .kb.ask{border-color:var(--k-ask-edge)}
+.svc-text .kb .kl.kdet{text-transform:none;letter-spacing:0;font:700 calc(var(--fs)*.8)/1.3 var(--ui);color:var(--ink);margin-bottom:8px}
+/* D226: Kids-2, the illustrated Divine Liturgy for kids: the booklet's pictures and yellow boxes, across both languages or the one shown (as D195).
+   The yellow box: text 14.0 : 1 (light) and 8.3 : 1 (dark). A picture's box is reserved from its width and height before it loads (D161), and is
+   never taller than 70 % of the small viewport (svh does not change as Safari's bars come and go), nor wider than the text's measure. */
+:root{--k-note:#FFF5C2;--k-note-edge:#E0C860}:root[data-theme=dark]{--k-note:#2E2A17;--k-note-edge:#6B5E26}
+.svc-text .kb.note{background:var(--k-note);border-color:var(--k-note-edge)}
+.svc-text tr.kid-img td.rightCell{padding:.6em 0 .9em}
+.svc-text figure.kfig{box-sizing:border-box;margin:0 auto;width:min(100%,34rem,calc(70vh * var(--ar)));width:min(100%,34rem,calc(70svh * var(--ar)))}
+.svc-text figure.kfig img{display:block;width:100%;height:auto;border-radius:6px;background:#FFFFFF}
+:root[data-theme=dark] .svc-text figure.kfig img{box-shadow:0 0 0 1px var(--rule)}
+html.lang-el .svc-text tr.kid.kid-img:not([hidden]){display:table-row}html.lang-el .svc-text tr.kid.kid-img td.rightCell{display:table-cell} /* the pictures have no language: they stay in Greek only (their cell is the English column's, which Greek only hides: 3.02); the English boxes do not (D195's rule) */
+html.lang-el[data-kids2] .svc-text .ktop{display:flex}html.lang-el .svc-text .kbar .kc-note{display:none}
+.svc-text .kb.kabout{max-width:34rem;margin:1.6em auto .8em;padding:16px 18px;background:var(--raised);border-color:var(--rule);text-align:center}
+.svc-text .next-svc .kb.kabout{box-sizing:border-box;width:100%;margin:32px auto 0} /* 3.03: inside the closing, after "End of the Divine Liturgy" and before the app (D211) */
+.svc-text .kabout .kcross{display:block;margin:0 auto 8px;width:64px;height:auto}
+.svc-text .kabout .kah{margin:0 0 .45em;font:700 calc(var(--fs)*.95)/1.3 var(--ui);color:var(--ink)}
+.svc-text .kabout .kab{margin:0;text-align:left}.svc-text .kabout .kcr{margin:.75em 0 0;font-size:.85em;color:var(--muted);text-align:left}
+html.lang-el .svc-text .kabout [lang=en],html.lang-en .svc-text .kabout [lang=el]{display:none}
+html[data-kids-review] .svc-text tr.kid.kheld td.rightCell{outline:3px dashed #B62226}html[data-kids-review] .svc-text tr.kid.kheld td.rightCell::after{color:#B62226;background:var(--raised);padding:0 4px}
+.row.row7{grid-template-columns:minmax(0,1fr) auto auto auto auto auto auto} /* D226: the Divine Liturgy's row carries Kids-1 and Kids-2 before Tutor · Builder · PDF · View */
+@media print{.svc-text .kabout{display:none!important}}
+/* the Service Builder's saint id (p.sbapolytikionid, e.g. "matthew_evangelist") is data, never text: hidden as the classic site hides it */
+.svc-text .sbapolytikionid{display:none}
+/* D207: the bell (D13) with the count of new announcements, the Home banner as a button (D21), and the announcements list */
+.hdr .bell{position:relative;flex-shrink:0}
+.bell .dot{position:absolute;top:2px;right:1px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--brand);color:#F8F9FA;font:700 12px/19px var(--ui);text-align:center;box-shadow:0 0 0 2px var(--raised)}
+.bell .dot[hidden]{display:none}
+.ann .open{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:56px;padding:9px 0;border:0;background:transparent;color:#F8F9FA;text-align:left;cursor:pointer}
+.ann .open .ti{font:700 17px/22px var(--ui)}.ann .open:hover .ti{text-decoration:underline}
+.ann button:focus-visible{outline:2px solid #F8F9FA;outline-offset:2px}
+.ann-card{position:relative;background:var(--raised);color:var(--ink);border-radius:16px;width:min(100%,640px);max-height:min(88vh,860px);display:flex;flex-direction:column;box-shadow:0 12px 40px rgba(0,0,0,.35);overflow:hidden}
+:root[data-theme=dark] .ann-card{border:1px solid var(--edge)}
+.ann-top{display:flex;align-items:center;gap:8px;padding:8px 6px 6px 20px;border-bottom:1px solid var(--rule)}
+.ann-top h2{flex:1;margin:0;font:600 24px/30px var(--face);color:var(--red)}
+.ann-list{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:4px 20px 8px}
+.ann-status{font:400 14px/20px var(--ui);color:var(--muted);padding:10px 0;border-bottom:1px solid var(--line)}.ann-status p{margin:2px 0}
+.ann-msg{margin:16px 0;color:var(--muted)}
+.ann-it{border-bottom:1px solid var(--line)}.ann-it:last-child{border-bottom:0}
+.ann-it summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;gap:4px;padding:12px 32px 12px 0;position:relative;min-height:44px}
+.ann-it summary::-webkit-details-marker{display:none}
+.ann-it summary::after{content:'';position:absolute;right:8px;top:20px;width:8px;height:8px;border-right:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(45deg)}
+.ann-it[open] summary::after{transform:rotate(-135deg);top:24px}
+.ann-it .meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font:600 13.5px/18px var(--ui);color:var(--muted)}
+.ann-it .tag{padding:1px 8px;font-size:12px}.ann-it .tag.nw{background:var(--brand);border-color:var(--brand);color:#F8F9FA}
+.ann-it .ti{font:700 16.5px/22px var(--ui);color:var(--ink)}
+.ann-it .bd{font:400 15.5px/1.5 var(--ui);padding:0 0 14px}.ann-it .bd p{margin:0 0 .6em}.ann-it .bd ul,.ann-it .bd ol{margin:0 0 .6em;padding-left:22px}.ann-it .bd .sub{font-weight:700;margin-top:.8em}
+.ann-foot{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;padding:8px 14px 10px 20px;border-top:1px solid var(--rule)}
+.ann-foot a{font:600 15px/20px var(--ui);padding:12px 0}
+@media(max-width:599px){.ann-dlg{padding:8px;align-items:flex-end}.ann-card{max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px)}
+  /* phones: the bell sits at the right edge with one gap after the wordmark; the seal keeps its 12 px clear space (gap and left padding) */
+  .hdr{gap:12px;padding-left:14px;padding-right:6px}.hdr>.grow{display:none}.hdr .bell{margin-left:auto}}
+@media print{.ann-dlg,.hdr .bell{display:none!important}}
+/* D209: the Daily Readings app at the right of the day's date, synaxarion and readings on Home; on a phone a row under the readings, the words and Download beside the icon */
+.day-top{display:flex;gap:20px;align-items:flex-start}.day-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:12px}
+.app-tile{flex:0 0 116px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px 6px 10px;margin:-4px -6px 0 0;border-radius:12px;text-align:center;text-decoration:none;color:var(--ink)}
+a.app-tile:hover{background:var(--hover)}a.app-tile:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.app-tile .ic{display:block;width:64px;height:64px;border-radius:14px;flex-shrink:0;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.app-tile .tx{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
+.app-tile .ds{font:600 13px/17px var(--ui);color:var(--muted)}
+.app-tile .dl{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:32px;padding:0 13px;border:1px solid var(--edge);border-radius:8px;background:var(--raised);color:var(--blue);font:700 14px/1 var(--ui);white-space:nowrap;text-decoration:none}a.app-tile:hover .dl,.app-tile a.dl:hover{background:var(--tint)}
+.app-tile .st{display:flex;flex-direction:column;align-items:center;gap:6px}.app-tile .st .lbl{font:700 12px/16px var(--ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.app-tile .st .dl{min-width:104px}
+:root[data-theme=dark] .app-tile .ic{box-shadow:0 0 0 1px var(--edge)}
+@media(max-width:599px){.day-top{flex-direction:column;gap:12px}.app-tile{flex:none;align-self:stretch;flex-direction:row;align-items:flex-start;text-align:left;gap:14px;margin:0 -10px;padding:10px}.app-tile .ic{width:56px;height:56px;border-radius:13px}.app-tile .tx{flex:1 1 auto;align-items:flex-start;gap:8px}.app-tile .ds{font-size:15px;line-height:20px}.app-tile .dl{min-height:36px}.app-tile .st{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px}.app-tile .st .lbl{flex-basis:100%}.app-tile .st .dl{min-width:0}}
+@media print{.app-tile{display:none!important}}
+.day-head .app-tile{margin:-4px -8px 0 auto}@media(max-width:599px){.day-head .app-tile{flex:1 1 100%;margin:0 -10px}} /* D235: the app on the day's page, at the far right; full width under the day on phones */
+/* D212/D215: the metrical asterisks, Greek and English alike, are not shown unless Preferences › Metered Markings is on; screen readers never read any (aria-hidden) */
+html:not([data-meter=on]) .mtr{display:none}
+/* D227 (3.04): Home's "Be among the first" invitation (above the cards, from the second day of use; never in a service) and Settings' "Help shape the new Chant Stand" */
+.join{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;background:var(--raised);border:1px solid var(--rule);border-radius:14px;padding:14px 16px;margin-bottom:18px} /* D278: no coloured side stripe; the same border as every other card */
+.join .tx{flex:1 1 320px;min-width:0}.join h2{margin:0 0 2px;font:700 18px/24px var(--ui);color:var(--ink)}.join p{margin:0;font:400 16px/22px var(--ui);color:var(--muted)}
+.join .act{display:flex;gap:8px;flex-wrap:wrap}.join-draft{flex-basis:100%;margin:0;font:italic 400 14px/20px var(--ui);color:var(--muted)}
+.shape{padding:16px 18px;display:flex;flex-direction:column;gap:14px;max-width:640px;margin-top:18px}.shape h2{margin:0;font:700 20px/26px var(--ui)}.shape h3{margin:0 0 2px;font:700 16px/22px var(--ui)}
+.shape-row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;border-top:1px solid var(--rule);padding-top:12px}.shape-row>div{flex:1 1 300px;min-width:0}.shape p{margin:0;font:400 15px/21px var(--ui)}.shape .note{margin-top:4px}
+
+/* D247 (Tutor), D248 (Builder): the BETA tab, option D of file 36: 14 px, over the button's top-right corner, half outside it; the button and its word do not move; the row gains 4 px at the top */
+a.btn.beta{position:relative;overflow:visible}
+a.btn.beta .tb{position:absolute;right:-7px;top:-7px;height:14px;padding:0 5px;display:flex;align-items:center;box-sizing:border-box;pointer-events:none;font:700 9.5px/1 var(--ui);letter-spacing:.07em;text-transform:uppercase;color:#5F5A52;background:var(--raised);border:1px solid var(--edge);border-radius:7px;white-space:nowrap}
+:root[data-theme=dark] a.btn.beta .tb{color:#A9B4C0}
+.row.has-beta{padding-top:15px}
+
+/* D260: the Katavasiae list: the two cycles as small headings; each period under its name, muted */
+.list .kat-cyc{margin:18px 0 0;padding:10px 10px 8px;border-top:2px solid var(--rule);font:700 13px/17px var(--ui);letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.list h2+.kat-cyc{margin-top:4px}
+.list .kat-per{display:block;margin-top:2px;font-weight:400;font-size:13px;line-height:17px;color:var(--muted)}
+.list button:has(.kat-per){padding-top:8px;padding-bottom:8px}
+
+/* D262: each album is its own bordered tile: cover and mode on top, its language buttons below across the tile's width. Filtering to one language
+   leaves one wide button inside that album's own border, never a lone button at the row's end beside the next album's cover */
+.albums{gap:12px}
+.alb-card{display:grid;grid-template-columns:64px minmax(0,1fr);grid-template-areas:"cov name" "links links";align-items:center;gap:10px 12px;padding:10px;border:1px solid var(--rule);border-radius:10px}
+.alb-card .cov{grid-area:cov}
+.alb-card .alb-name{grid-area:name}
+.alb-card .alb-links{grid-area:links;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+.alb-card .alb-links .btn{width:100%;justify-content:center}
+
+/* D265 (D248): Matins – Customizable. "Use Service Builder" spans the Service Builder and PDF columns; two hidden stand-ins of those buttons
+   give the columns the same widths as in every other row, so Tutor and View line up. Everything in that row sits on its one grid line. */
+.row .usb-stand{visibility:hidden;pointer-events:none}
+@media(min-width:600px){.row.usb-row>*{grid-row:1}}
+@media(max-width:599px){.row .usb-stand{display:none}.row .btn.usb{flex:1 1 auto}}
+/* D265 (D240's measured fit): with the full name "Service Builder", the Tutor and PDF icons are left off on phones so the four buttons keep one line */
+@media(max-width:599px){.row .btn.ico svg{display:none}}
+
+/* D266: the two beta features explained above "All of today's services and versions": body-size, muted; D271: the full width of the card */
+.beta-note{margin:10px 0 6px;max-width:none;font:400 15px/22px var(--ui);color:var(--muted)}
+.beta-note b{font-weight:700;color:var(--ink)}
+
+/* D277: on About, the Join and feedback card lines up with the About card above it: the same width and the same inner margins */
+.content-page+.shape{max-width:860px;padding:18px 22px}

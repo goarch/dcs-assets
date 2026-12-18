@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<!-- Google tag (gtag.js) -->
+
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-LKDVHGGRVQ"></script>
+	<script>
+		window.dataLayer = window.dataLayer || [];
+		function gtag() { dataLayer.push(arguments); }
+		gtag('js', new Date());
+
+		gtag('config', 'G-LKDVHGGRVQ');
+	</script>
+	<title>Parish Index</title>
+	<!-- The new DCS (DRAFT): links are relative to this site -->
+	<!-- Meta Declarations -->
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width" />
+
+	<!-- Stylesheets -->
+	<link href="css/font-awesome/css/font-awesome.css" rel="stylesheet">
+	<link rel='stylesheet' type='text/css' href='css/alwb.css'>
+	<link rel='stylesheet' type='text/css' href='js/lib/bootstrap/css/bootstrap.css'>
+	<link rel="stylesheet" type="text/css" href="css/jquery.dropdown.css" />
+	<style>
+		p.parishcenter1 {
+			color: #a91827;
+			font-family: 'Arimo', sans-serif;
+			font-size: 5vw;
+			font-style: normal;
+			font-weight: bold;
+			margin-top: 0px;
+			margin-bottom: 0;
+			text-align: center;
+		}
+
+		p.parishcenter2 {
+			color: #a91827;
+			font-family: 'Arimo', sans-serif;
+			font-size: 10vw;
+			font-style: normal;
+			font-weight: bold;
+			margin-top: 80px;
+			margin-bottom: 0;
+			text-align: center;
+		}
+
+		p.parishcenter3 {
+			color: #a91827;
+			font-family: 'Arimo', sans-serif;
+			font-size: 6vw;
+			font-style: normal;
+			font-weight: bold;
+			margin-top: 60px;
+			margin-bottom: 0;
+			text-align: center;
+		}
+
+		p.parishcenter4 {
+			color: #a91827;
+			font-family: 'Arimo', sans-serif;
+			font-size: 3vw;
+			font-style: normal;
+			font-weight: normal;
+			margin-top: 80px;
+			margin-bottom: 0;
+			text-align: center;
+		}
+
+		p.parishcenter5 {
+			color: black;
+			font-family: 'Arimo', sans-serif;
+			font-size: 3vw;
+			font-style: italic;
+			font-weight: normal;
+			margin-top: 20px;
+			margin-bottom: 0;
+			text-align: center;
+		}
+	</style>
+
+	<!-- Scripts -->
+	<script data-main="js/app" src="js/lib/require.js"></script>
+
+</head>
+
+<body>
+	<div>
+		<p><img style="border:0;" src="img/goa-dcs-app-logotype-1200.png"
+				alt="Digital Chant Stand of the Greek Orthodox Archdiocese of America" width="100%" height="100%"></p>
+	</div>
+	<p class="parishcenter1" id="current-date"></p>
+	<p class="parishcenter1">Today's Services</p>
+
+
+	<div id="ma" style="display: none;">
+		<p class="parishcenter2"><a href="h/s/2025/01/01/ma/gr-en/index.html" target="_blank">Matins</a></p>
+	</div>
+	<div id="ma1" style="display: none;">
+		<p class="parishcenter2"><a href="h/s/2025/01/01/ma1/gr-en/index.html" target="_blank">Matins (Odes 1, 3, 9)</a>
+		</p>
+	</div>
+	<div id="li" style="display: none;">
+		<p class="parishcenter2"><a href="h/s/2025/01/01/li/gr-en/index.html" target="_blank">Liturgy</a></p>
+	</div>
+	<div id="gh" style="display: none;">
+		<p class="parishcenter2"><a href="h/s/2025/01/01/gh/gr-en/index.html" target="_blank">Great Hours</a></p>
+	</div>
+	<div id="ve" style="display: none;">
+		<p class="parishcenter2"><a href="h/s/2025/01/01/ve/gr-en/index.html" target="_blank">Vespers</a></p>
+	</div>
+	<div id="vl" style="display: none;">
+		<p class="parishcenter2"><a href="h/s/2025/01/01/vl/gr-en/index.html" target="_blank">Vesperal Liturgy</a></p>
+	</div>
+	<div id="pl" style="display: none;">
+		<p class="parishcenter2"><a href="h/s/2025/01/01/pl1/gr-en/index.html" target="_blank">Presanctified Liturgy</a>
+		</p>
+	</div>
+	<div id="pl3" style="display: none;">
+		<p class="parishcenter2"><a href="h/s/2025/01/01/pl3/gr-en/index.html" target="_blank">Holy Unction</a></p>
+	</div>
+	<div id="co" style="display: none;">
+		<p class="parishcenter2"><a href="h/s/2025/01/01/co/gr-en/index.html" target="_blank">Compline</a></p>
+	</div>
+	<div id="em" style="display: none;">
+		<p class="parishcenter2"><a href="h/s/2025/01/01/em/gr-en/index.html" target="_blank">Evening Matins</a></p>
+	</div>
+
+	<script>
+		// --- TESTING CONTROL ---
+		// Pass a date string here to test (e.g., "2025-12-25" or "12/24/2025").
+		// Leave null or empty to default to real-time today.
+		const TEST_DATE_STRING = "";
+
+		// Initialize the active date target
+		const today = TEST_DATE_STRING ? new Date(TEST_DATE_STRING) : new Date();
+
+		const state = {
+			fetchedHTMLContent: ""
+		};
+
+		// Helper: Returns "YYYYMMDD"
+		function getTodayDateString() {
+			const year = today.getFullYear();
+			const month = String(today.getMonth() + 1).padStart(2, '0');
+			const day = String(today.getDate()).padStart(2, '0');
+			return `${year}${month}${day}`;
+		}
+
+		// Helper: Returns "YYYY/MM/DD"
+		function getTodayFormattedPath() {
+			const year = today.getFullYear();
+			const month = String(today.getMonth() + 1).padStart(2, '0');
+			const day = String(today.getDate()).padStart(2, '0');
+			return `${year}/${month}/${day}`;
+		}
+
+		// 1. Update DOM Date Display Header
+		const dateElement = document.getElementById('current-date');
+		if (dateElement) {
+			const options = { month: 'long', day: 'numeric', weekday: 'long', year: 'numeric' };
+			dateElement.textContent = today.toLocaleDateString(undefined, options);
+		}
+
+		// 2. Network Request
+		async function fetchSourceHTML() {
+			const dateStr = getTodayDateString();
+			const fileName = `${dateStr}.html`;
+			const targetUrl = `indexes/${fileName}`;
+
+			try {
+				const response = await fetch(targetUrl);
+				if (!response.ok) {
+					throw new Error(`HTTP error! status: ${response.status}`);
+				}
+				state.fetchedHTMLContent = await response.text();
+			} catch (error) {
+				console.error(`Could not fetch content from ${fileName}:`, error);
+				state.fetchedHTMLContent = `<p style="color:red; font-weight:bold;">Error loading ${fileName} template asset.</p>`;
+			}
+		}
+
+		// 3. Service Visibility Logic
+		function updateServiceVisibility() {
+			if (!state.fetchedHTMLContent) return;
+
+			const matches = state.fetchedHTMLContent.match(/\/([a-z0-9]+)\//gi) || [];
+			const foundServiceKeys = new Set(
+				matches.map(match => match.replace(/\//g, '').toLowerCase())
+			);
+
+			const knownDivIds = ['ma', 'ma1', 'li', 'gh', 've', 'vl', 'pl', 'co', 'em', 'pl3'];
+
+			knownDivIds.forEach(id => {
+				const div = document.getElementById(id);
+				if (!div) return;
+
+				let shouldShow = false;
+
+				if (id === 'pl' && foundServiceKeys.has('pl1')) {
+					shouldShow = true;
+				} else if ((id === 'em' || id === 'pl3') && foundServiceKeys.has('en')) {
+					shouldShow = true;
+				} else if (foundServiceKeys.has(id)) {
+					shouldShow = true;
+				}
+
+				div.style.display = shouldShow ? 'block' : 'none';
+			});
+		}
+
+		// 4. Update Link Hrefs
+		function updateDateInHref() {
+			const links = document.querySelectorAll('a');
+			const formattedDatePath = getTodayFormattedPath();
+			const dateRegex = /(\d{4}[-.\/]?\d{2}[-.\/]?\d{2})/;
+
+			links.forEach(link => {
+				const href = link.getAttribute('href');
+				if (href) {
+					const match = href.match(dateRegex);
+					if (match) {
+						const originalDate = match[1];
+						link.setAttribute('href', href.replace(originalDate, formattedDatePath));
+					}
+				}
+			});
+		}
+
+		// 5. Execution Entry Point
+		document.addEventListener('DOMContentLoaded', async () => {
+			updateDateInHref();
+			await fetchSourceHTML();
+			updateServiceVisibility();
+		});
+	</script>
+
+	<p class="parishcenter4"><a href="index.html" target="_blank">To access the
+			full DCS, tap here.</a></p>
+	<script>
+		updateDateInHref();
+	</script>
+</body>
+
+</html>

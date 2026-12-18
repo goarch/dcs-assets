@@ -1,0 +1,70 @@
+/**
+ * DCS NEW LOOK - home page and its companion pages (DRAFT, test site only)
+ * Additions to TN's styles (new-ui.css, text-rules.css), which are kept as they came.
+ */
+
+@import url(dcs-new-look-fonts.css);
+
+:root { --ui: 'Source Sans 3', 'Source Sans Pro', 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif; }
+
+/* Under the site's name: the way to the Original View. Name and link together are as tall as the seal. */
+.wm-box { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.wm-orig { padding: 3px 0; font: 600 14px/18px var(--ui); color: var(--blue); text-underline-offset: 2px; }
+
+/* A service: its name, then View, PDF, Service Builder, Tutor. The buttons begin
+   at the same point in every row and stay together at the left. */
+.row.svc-row { display: grid; grid-template-columns: minmax(0, 1fr) 25.5rem; gap: 8px 16px; align-items: center; }
+.svc-row .acts { display: flex; flex-wrap: wrap; gap: 10px 8px; justify-content: flex-start; }
+.svc-row .btn.ico { display: inline-flex; align-items: center; gap: 6px; }
+@media (max-width: 1099px) and (min-width: 900px), (max-width: 699px) {
+  .row.svc-row { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 599px) {
+  .row.svc-row > div { flex: none; }
+  .svc-row .acts { gap: 10px 6px; }
+}
+
+/* Greek interface: its button names are wider, and the title's own font has no Greek letters */
+@media (min-width: 1100px), (min-width: 700px) and (max-width: 899px) {
+  html[lang=el] .row.svc-row { grid-template-columns: minmax(0, 1fr) 27.5rem; }
+}
+html[lang=el] .hdr a b { font-family: 'DCS Gentium', 'Gentium Plus', Georgia, serif; }
+@media (max-width: 599px) {
+  .card .btn.ghost { white-space: normal; height: auto; text-align: left; } /* "All of today's services": long in Greek */
+  html[lang=el] .svc-row .acts { gap: 10px 5px; }
+  html[lang=el] .svc-row .acts .btn { padding-left: 8px; padding-right: 8px; }
+}
+
+/* Sacraments and Services: each entry with View and PDF, then its scores and recordings */
+.lb-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-bottom: 14px; }
+.lb-top h1 { margin: 0; color: var(--red); font: 600 26px/1.3 var(--face); }
+.lb-item { display: flex; flex-direction: column; gap: 14px; padding: 18px 22px; }
+.lb-title { margin: 2px 0 0; font: 500 28px/34px var(--face); overflow-wrap: anywhere; }
+.lb-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.lb-acts .btn.ico { display: inline-flex; align-items: center; gap: 6px; }
+.lb-acts .sc { min-height: 40px; padding: 3px 12px; font-size: 14px; }
+.lb-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 6px 16px; align-items: center; padding: 9px 0; border-top: 1px solid var(--rule); }
+.lb-name { font: 600 15px/20px var(--ui); }
+.lb-name .note { font-weight: 400; }
+.lb-card { padding: 0 16px; }
+.lb-card > summary { display: flex; align-items: center; gap: 10px; min-height: 52px; cursor: pointer; list-style: none; }
+.lb-card > summary::-webkit-details-marker { display: none; }
+.lb-card > summary h3 { flex: 1; margin: 0; font: 700 16px/1.3 var(--ui); }
+.lb-card > summary .n { color: var(--muted); font: 600 13px var(--ui); }
+.lb-card > summary::after { content: '\25B8'; color: var(--blue); }
+.lb-card[open] > summary::after { content: '\25BE'; }
+.lb-body { padding-bottom: 6px; }
+.lb-body .lb-card { margin: 8px 0; }
+@media (max-width: 1199px) { .lb-row { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 599px) {
+  .lb-item { padding: 14px; }
+  main .btn.sec { max-width: 100%; height: auto; white-space: normal; text-align: left; } /* Settings: "Return to" and a long service name */
+  .lb-top .seg.lang { width: 100%; } /* the whole line, so that the three languages fit a phone */
+  .lb-top .seg.lang, html[lang=el] .seg { grid-auto-columns: auto; }
+  .lb-top .seg.lang button, html[lang=el] .seg button { padding-left: 5px; padding-right: 5px; }
+}
+
+/* The narrowest phones: a row of choices goes onto a second line */
+@media (max-width: 359px) {
+  main .seg:not(.lang) { display: grid; grid-auto-flow: row; grid-template-columns: repeat(auto-fit, minmax(5.4rem, 1fr)); }
+}

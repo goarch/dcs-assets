@@ -1,0 +1,849 @@
+/* DCS Liturgical Stylesheet - Full Export */
+
+/* --- Global Body Setup --- */
+/* We removed the @page block here because it is now handled by the JavaScript */
+
+body {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 13pt;
+}
+
+/* --- Table Setup --- */
+table {
+    width: 100% !important;
+    border-collapse: collapse;
+    page-break-inside: auto;
+    /* Prevents Word from "floating" the table */
+    mso-table-lspace: 0pt;
+    mso-table-rspace: 0pt;
+}
+
+tr {
+    page-break-inside: auto;
+}
+
+td {
+    vertical-align: top;
+    padding: 0pt;
+}
+
+/* --- Layout Logic --- */
+
+/* 1. Bilingual: Shared split logic */
+td.leftCell,
+td.rightCell {
+    width: 50%;
+}
+
+td.leftCell {
+    border-right: 0.5pt solid #C0C0C0;
+    padding-right: 0.2in;
+    /* Gutter space */
+}
+
+td.rightCell {
+    padding-left: 0.2in;
+    /* Gutter space */
+}
+
+/* 2. Single Column: Automatic 100% width for English-only rows */
+td:only-child {
+    width: 100% !important;
+    border-right: none;
+    /* Ensure no line appears if it's a single cell */
+    padding-right: 0pt;
+    padding-left: 0pt;
+}
+
+
+/* --- Global Baseline --- */
+
+p,
+td,
+span {
+    font-family: "Times New Roman", Times, serif;
+    /* Removed global font-size from here so it doesn't fight specific P tags */
+}
+
+p {
+    font-size: 13pt;
+    /* Your base size */
+    line-height: 1.15;
+    mso-line-height-rule: exactly;
+    /* The "Anchor" for bilingual alignment */
+    margin-bottom: 6pt;
+    text-align: left;
+    orphans: 2 !important;
+    widows: 2 !important;
+}
+
+p.actor {
+    mso-style-name: "actor";
+    font-size: 12pt;
+    color: #a91827;
+    font-weight: bold;
+    page-break-after: avoid;
+}
+
+p.actorinaudible {
+    mso-style-name: "actorinaudible";
+    font-size: 10pt;
+    color: #a91827;
+    font-weight: bold;
+}
+
+p.alttext {
+    mso-style-name: "alttext";
+    font-size: 10pt;
+    background-color: #E6E6E6;
+    page-break-inside: auto;
+}
+
+p.chant {
+    mso-style-name: "chant";
+    text-indent: 20pt;
+    page-break-inside: auto;
+}
+
+p.chapverse {
+    mso-style-name: "chapverse";
+    font-size: 10pt;
+    color: #a91827;
+    font-style: italic;
+    text-align: center;
+    page-break-after: avoid;
+}
+
+p.designation {
+    mso-style-name: "designation Para";
+    color: #a91827;
+    font-size: 12pt;
+    font-weight: bold;
+    text-align: center;
+    page-break-after: avoid;
+}
+
+p.dialog {
+    mso-style-name: "dialog";
+    font-size: 12pt;
+    text-align: left;
+    text-indent: 20pt;
+    page-break-inside: auto;
+}
+
+p.dialogzero {
+    mso-style-name: "dialogzero";
+    font-size: 12pt;
+    text-indent: 20pt;
+    margin-bottom: 0;
+    page-break-inside: auto;
+}
+
+p.dialogwithactor {
+    mso-style-name: "dialogwithactor";
+    font-size: 12pt;
+}
+
+p.greekmelody {
+    mso-style-name: "greekmelody";
+    font-size: 8pt;
+    color: #a91827;
+    font-style: italic;
+    text-align: center;
+    page-break-after: avoid;
+}
+
+p.heirmos {
+    mso-style-name: "heirmos";
+    text-indent: 20pt;
+    orphans: 2;
+    widows: 1;
+    page-break-inside: auto;
+    mso-pagination: widow-orphan;}
+
+p.hymn {
+    mso-style-name: "hymn";
+    text-indent: 20pt;
+    orphans: 2;
+    widows: 1;
+    page-break-inside: auto;
+    mso-pagination: widow-orphan;
+}
+
+p.hymnlinefirst {
+    mso-style-name: "hymn line first";
+    margin-bottom: 0;
+    text-indent: 20pt;
+    page-break-after: avoid;
+}
+
+p.hymnlinemiddle {
+    mso-style-name: "hymn line middle";
+    margin-top: 0;
+    margin-bottom: 0;
+    text-align: left;
+    page-break-after: avoid;
+}
+
+p.hymnlinelast {
+    mso-style-name: "hymn line last";
+    margin-top: 0;
+    text-align: left;
+}
+
+p.inaudible {
+    mso-style-name: "inaudible Para";
+    font-size: 11pt;
+    text-indent: 20pt;
+    page-break-inside: auto;
+}
+
+p.melody {
+    mso-style-name: "melody Para";
+    font-size: 12pt;
+    color: #a91827;
+    font-style: italic;
+    text-align: center;
+    page-break-after: avoid;
+}
+
+p.mixed {
+    mso-style-name: "mixed Para";
+    font-size: 12pt;
+    margin-top: 6pt;
+    margin-bottom: 0;
+    text-align: center;
+    page-break-after: avoid;
+}
+
+p.mode {
+    mso-style-name: "mode Para";
+    font-size: 12pt;
+    color: #a91827;
+    font-weight: bold;
+    text-align: center;
+    page-break-after: avoid;
+}
+
+p.name {
+    mso-style-name: "name";
+    text-align: center;
+    color: #a91827;
+    font-size: 12pt;
+    margin-top: 2.25pt;
+    margin-bottom: 2.25pt;
+}
+
+p.normal {
+    mso-style-name: "normal Para";
+    font-size: 13pt;
+    color: #000000;
+    text-align: left;
+}
+
+p.prayer {
+    mso-style-name: "prayer";
+    line-height: 1.5;
+    font-size: 12pt;
+    text-indent: 20pt;
+    page-break-inside: auto;
+}
+
+p.reading {
+    mso-style-name: "reading";
+    font-size: 13pt;
+    text-indent: 20pt;
+    page-break-inside: auto;
+}
+
+p.rubric {
+    mso-style-name: "rubric Para";
+    font-size: 10pt;
+    color: #a91827;
+    font-style: italic;
+    text-indent: 20pt;
+}
+
+p.service-header {
+    mso-style-name: "service-header";
+    font-size: 0pt;
+    color: white;
+    border-bottom: none;
+}
+
+p.servicesources {
+    mso-style-name: "service sources";
+    text-align: left;
+    font-size: 10pt;
+    color: #a91827;
+    font-weight: bold;
+}
+
+p.servicesourcessection {
+    mso-style-name: "service sources section";
+    padding-bottom: 5pt;
+    text-indent: .2in;
+    font-size: 10pt;
+}
+
+p.servicesourcestitle {
+    mso-style-name: "service sources title";
+    font-size: 12pt;
+    font-weight: bold;
+}
+
+p.titlezero {
+    mso-style-name: "title zero";
+    font-size: 10pt;
+    color: #a91827;
+    text-align: center;
+    page-break-after: avoid;
+}
+
+p.verse {
+    mso-style-name: "verse";
+    font-size: 13pt;
+    font-style: italic;
+    text-indent: 20pt;
+}
+
+p.versecenter {
+    mso-style-name: "verse center";
+    font-size: 13pt;
+    font-style: italic;
+    text-align: center;
+}
+
+
+/* --- CHARACTER STYLES --- */
+
+span.actorwithdialog {
+    mso-style-name: "actor with dialog Char";
+    color: #a91827;
+    font-size: 12pt;
+    font-weight: bold;
+}
+
+span.anum {
+    mso-style-name: "anum";
+    color: #a91827;
+    font-size: 12pt;
+}
+
+span.bigblack {
+    mso-style-name: "big black";
+    font-size: 14pt;
+}
+
+span.bigred {
+    mso-style-name: "big red";
+    font-size: 14pt;
+    color: #a91827;
+}
+
+span.black {
+    mso-style-name: "black";
+    font-style: normal;
+    color: black;
+}
+
+span.blue {
+    mso-style-name: "blue";
+    color: #0080c0;
+}
+
+span.bold {
+    mso-style-name: "bold";
+    font-weight: bold;
+}
+
+span.boldred {
+    mso-style-name: "bold red";
+    color: #a91827;
+    font-weight: bold;
+}
+
+span.bolditalicsred {
+    mso-style-name: "bold italics red";
+    color: #a91827;
+    font-weight: bold;
+    font-style: italic;
+}
+
+span.chapverse {
+    mso-style-name: "chapverse Char";
+    font-style: italic;
+    color: #a91827;
+    font-size: 10pt;
+}
+
+span.designation {
+    mso-style-name: "designation Char";
+    font-size: 10pt;
+    font-weight: bold;
+    color: #a91827;
+}
+
+span.dialogafteractor {
+    mso-style-name: "dialog after actor";
+    color: black;
+    font-size: 12pt;
+    font-style: normal;
+    font-weight: normal;
+}
+
+span.italics {
+    mso-style-name: "italics";
+    font-style: italic;
+}
+
+span.inlinerubric {
+    mso-style-name: "in-line rubric";
+    font-size: 10pt;
+    color: #a91827;
+    font-style: italic;
+}
+
+span.melody {
+    mso-style-name: "melody Char";
+    font-size: 12pt;
+    color: #a91827;
+    font-style: italic;
+}
+
+span.mode {
+    mso-style-name: "mode Char";
+    font-size: 12pt;
+    font-weight: bold;
+    color: #a91827;
+}
+
+span.optional {
+    mso-style-name: "optional Char";
+    font-style: italic;
+    font-size: 12pt;
+    color: #651612;
+}
+
+span.red {
+    mso-style-name: "red Char";
+    color: #a91827;
+}
+
+span.reference {
+    mso-style-name: "reference Char";
+    font-style: italic;
+    font-size: 11pt;
+    color: #a91827;
+}
+
+span.rubric {
+    mso-style-name: "rubric Char";
+    font-style: italic;
+    font-size: 12pt;
+    color: #a91827;
+}
+
+span.smaller {
+    mso-style-name: "smaller Char";
+    font-size: 10pt;
+}
+
+span.smallred {
+    mso-style-name: "small red Char";
+    color: #a91827;
+    font-size: 10pt;
+}
+
+span.smallreditalic {
+    mso-style-name: "small red italic Char";
+    color: #a91827;
+    font-size: 10pt;
+    font-style: italic;
+}
+
+span.smallredbold {
+    mso-style-name: "small red bold Char";
+    color: #a91827;
+    font-size: 10pt;
+    font-weight: bold;
+}
+
+span.smallreditalicbold {
+    mso-style-name: "small red bold ital Char";
+    color: #a91827;
+    font-size: 10pt;
+    font-style: italic;
+    font-weight: bold;
+}
+
+span.strong {
+    mso-style-name: "strong Char";
+    font-weight: bold;
+}
+
+span.versiondesignation {
+    mso-style-name: "version designation";
+    font-size: 8pt;
+    color: #a91827;
+}
+
+/* --- SERVICE BUILDER COVER / CREDIT STYLES --- */
+
+p.sb_cover0 {
+    mso-style-name: "sb cover0";
+    color: #cc0000;
+    font-family: Liberation Serif Bold;
+    font-size: 20pt;
+    font-weight: bold;
+    margin-top: 0in;
+    margin-bottom: 1in;
+    margin-left: 1in;
+    text-align: left;
+}
+
+p.sb_cover1 {
+    mso-style-name: "sb cover1";
+    font-size: 30pt;
+    font-family: Liberation Serif;
+    font-weight: normal;
+    margin-top: 0in;
+    text-align: center;
+}
+
+p.sb_cover2 {
+    mso-style-name: "sb cover2";
+    font-size: 24pt;
+    font-family: Liberation Serif;
+    font-weight: normal;
+    margin-top: 0in;
+    text-align: center;
+}
+
+p.sb_cover3 {
+    mso-style-name: "sb cover3";
+    color: #cc0000;
+    font-family: Liberation Serif Bold;
+    font-size: 16pt;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: .25in;
+}
+
+p.sb_cover31 {
+    mso-style-name: "sb cover31";
+    font-family: Liberation Serif Bold;
+    font-size: 16pt;
+    font-weight: bold;
+    margin-bottom: .85in;
+    text-align: center;
+}
+
+p.sb_cover4 {
+    mso-style-name: "sb cover4";
+    color: #cc0000;
+    font-family: Liberation Serif Bold;
+    font-size: 16pt;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: .25in;
+}
+
+p.sb_cover5 {
+    mso-style-name: "sb cover5";
+    font-family: Liberation Serif Bold;
+    font-size: 16pt;
+    font-weight: bold;
+    text-align: center;
+}
+
+p.sb_cover6 {
+    mso-style-name: "sb cover6";
+    font-family: Liberation Serif Bold;
+    font-size: 16pt;
+    font-weight: bold;
+    padding-top: .3in;
+    text-align: center;
+}
+
+p.sb_cover7 {
+    mso-style-name: "sb cover7";
+    color: #cc0000;
+    font-family: Liberation Serif Bold;
+    font-size: 10pt;
+    font-weight: bold;
+    margin-bottom: .3in;
+    text-align: center;
+}
+
+p.sb_cover81 {
+    mso-style-name: "sb cover81";
+    color: #cc0000;
+    font-family: Liberation Serif Bold;
+    font-size: 14pt;
+    font-style: normal;
+    font-weight: bold;
+    text-align: center;
+}
+
+p.sb_cover82 {
+    mso-style-name: "sb cover82";
+    color: #cc0000;
+    font-family: Liberation Serif Bold;
+    font-size: 14pt;
+    font-style: normal;
+    font-weight: bold;
+    text-align: center;
+}
+
+p.sb_cover12 {
+    mso-style-name: "sb cover12";
+    color: #cc0000;
+    font-family: Liberation Serif;
+    font-size: 12pt;
+    font-weight: normal;
+    margin-top: .5in;
+    margin-left: 1.5in;
+    margin-right: 1.5in;
+    margin-bottom: .5in;
+    text-align: center;
+}
+
+p.sb_credits1 {
+    mso-style-name: "sb credits1";
+    font-family: Liberation Serif Bold;
+    font-size: 12pt;
+    font-weight: bold;
+    padding-bottom: 1em;
+    padding-top: 1em;
+    text-align: left;
+}
+
+p.sb_credits2 {
+    mso-style-name: "sb credits2";
+    font-family: Liberation Serif;
+    font-size: 12pt;
+    text-align: left;
+}
+
+p.sb_credits3 {
+    mso-style-name: "sb credits3";
+    font-family: Liberation Serif;
+    font-size: 9pt;
+    padding-bottom: 1em;
+    text-align: left;
+}
+
+p.sb_credits4 {
+    mso-style-name: "sb credits4";
+    font-family: Liberation Serif;
+    font-size: 9pt;
+    text-align: left;
+}
+
+p.sb_credits5 {
+    mso-style-name: "sb credits5";
+    font-family: 'Arimo', sans-serif;
+    text-align: left;
+    font-size: 12pt;
+    font-weight: bold;
+    color: #a91827;
+    margin-top: 3pt;
+}
+
+p.sb_credits6 {
+    mso-style-name: "sb credits6";
+    color: black;
+    font-size: 12pt;
+    text-align: left;
+    font-family: 'Arimo', sans-serif;
+    margin-bottom: 6pt;
+}
+
+p.sb_cover_logo_line_above {
+    mso-style-name: "sb cover logo line above";
+    font-family: Liberation Serif Bold;
+    font-size: 11.2pt;
+    font-weight: normal;
+    margin-top: -9in;
+    margin-bottom: .1in;
+    text-align: center;
+}
+
+p.sb_cover_logo1 {
+    mso-style-name: "sb cover logo1";
+    font-family: Liberation Serif;
+    color: #cc0000;
+    font-size: 25pt;
+    font-weight: normal;
+    margin-top: 0in;
+    margin-bottom: 0in;
+    text-align: center;
+}
+
+p.sb_cover_logo2 {
+    mso-style-name: "sb cover logo2";
+    font-family: Liberation Serif Bold;
+    font-size: 11.2pt;
+    font-weight: normal;
+    margin-top: -3pt;
+    text-align: center;
+}
+
+p.sb_cover_logo_line_below {
+    mso-style-name: "sb cover logo line below";
+    font-family: Liberation Serif Bold;
+    font-size: 11.2pt;
+    font-weight: normal;
+    margin-top: -4pt;
+    text-align: center;
+}
+
+td.singleCell {
+    display: table-cell !important;
+    text-align: center;
+    padding: 15px 0;
+}
+
+p.sb_logo {
+    mso-style-name: "sb logo";
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+img.sb_logo_img {
+    mso-style-name: "sb logo img";
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+    /* Alignment fallback for Word */
+    max-width: 100%;
+    height: auto;
+}
+
+p.ephi_note {
+    mso-style-name: "ephi note";
+    background-color: #ffffff;
+    color: #000000;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 12pt;
+    font-weight: normal;
+    line-height: 130%;
+    margin-top: 12pt;
+    margin-bottom: 12pt;
+    margin-left: 36pt;
+    margin-right: 36pt;
+    text-align: left;
+    text-indent: 0pt;
+    border: 1pt solid #8f0505;
+    padding: 6pt;
+}
+
+p.ephi_rubric {
+    mso-style-name: "ephi rubric";
+    background-color: #ffffff;
+    color: #8f0505;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 12pt;
+    font-weight: normal;
+    line-height: 130%;
+    margin-top: 0pt;
+    margin-bottom: 0pt;
+    margin-left: 0pt;
+    margin-right: 0pt;
+    text-align: left;
+    text-indent: 20pt;
+    border: 1pt solid #8f0505;
+    padding: 6pt;
+}
+
+
+
+
+/* --- STRUCTURAL --- */
+.date_setting,
+.nodisplay,
+.noprintactor,
+.noprintrub,
+.noprintprayer,
+.sbparishhname,
+p[class^='bmc_'],
+p[class^='emc_'] {
+    display: none;
+    mso-hide: all;
+    /* Optional: ensures Word doesn't reserve vertical space for the hidden item */
+    height: 0;
+    font-size: 0;
+}
+@media print {
+
+    /* 1. Remove the "Air" from Paragraphs */
+    p {
+        margin-top: 0 !important;
+        margin-bottom: 4pt !important;
+        /* Small gap between paragraphs */
+        padding: 0 !important;
+    }
+
+    /* 2. Tighten the Table Cells */
+    td {
+        padding-top: 2pt !important;
+        padding-bottom: 2pt !important;
+        /* Keep your 0.2in side padding for the gutter */
+    }
+
+    /* 3. Ensure the table doesn't have extra spacing */
+    table {
+        border-spacing: 0;
+        border-collapse: collapse;
+    }
+
+    /* 4. Optional: Shrink font slightly for PDF if it feels too big */
+    body {
+        font-size: 11pt;
+    }
+
+        /* --- COVER PAGE & PAGE NUMBERING RULES --- */
+    
+        /* Define cover page box (No headers, footers, or page numbers) */
+        @page cover-page {
+            size: 8.5in 11in;
+            margin: 1.1in 0.75in 1.0in 0.75in;
+    
+            @top-center {
+                content: none !important;
+                border-bottom: none !important;
+            }
+    
+            @bottom-left {
+                content: none !important;
+                border-top: none !important;
+            }
+    
+            @bottom-right {
+                content: none !important;
+                border-top: none !important;
+            }
+        }
+    
+        /* Assign named cover-page context to cover & credits markers */
+        p.sb_cover_start,
+        p.sb_credits_start {
+            page: cover-page;
+        }
+    
+        /* Force page break after cover & credits */
+        p.sb_cover_end,
+        p.sb_credits_end {
+            page: cover-page;
+            break-after: page;
+            page-break-after: always;
+        }
+    
+        /* Reset page numbers so page 3 displays as Page 1 */
+        p.sb_credits_end+* {
+            counter-reset: page 1;
+        }
+}
