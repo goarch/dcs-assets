@@ -2681,6 +2681,7 @@ p.ephi_note {
 p.ephi_note::before {
     content: "Footnote: ";
     font-weight: bold;
+    display: none;
 }
 
 p.ephi_rubric {

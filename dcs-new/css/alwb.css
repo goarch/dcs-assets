@@ -2349,7 +2349,7 @@ p.ephi_note {
     margin-right: 10%;
     text-align: left;
     text-indent: 0pt;
-    border: 1px solid #8f0505;
+    border: 0px solid #ffffff;
     border-radius: 4px;
     padding: 6pt;
     display: none;
@@ -2358,6 +2358,7 @@ p.ephi_note {
 p.ephi_note::before {
     content: "Footnote: ";
     font-weight: bold;
+    display: none;
 }
 
 p.ephi_rubric {
@@ -2371,7 +2372,7 @@ p.ephi_rubric {
     margin-top: 0pt;
     text-align: left;
     text-indent: 20pt;
-    border: 1px solid #8f0505;
+    border: 0px solid #ffffff;
     border-radius: 4px;
     padding: 6pt;
     display: none;

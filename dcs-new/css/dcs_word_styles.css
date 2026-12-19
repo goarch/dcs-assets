@@ -737,8 +737,9 @@ p.ephi_note {
     margin-right: 36pt;
     text-align: left;
     text-indent: 0pt;
-    border: 1pt solid #8f0505;
+    border: 1pt solid #ffffff;
     padding: 6pt;
+    display: none;
 }
 
 p.ephi_rubric {
@@ -755,8 +756,9 @@ p.ephi_rubric {
     margin-right: 0pt;
     text-align: left;
     text-indent: 20pt;
-    border: 1pt solid #8f0505;
+    border: 1pt solid #ffffff;
     padding: 6pt;
+    display: none;
 }
 
 
