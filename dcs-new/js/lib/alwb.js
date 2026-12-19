@@ -4840,11 +4840,12 @@ if (document.readyState === 'loading') {
  * home page links to.
  *   - The pages ALWB makes for the original design lead to the new pages: the
  *     home page (dcs.html, servicesindex.html), a day's page (indexes/), the list
- *     of sacraments and services (booksindex.html) and About.
- *   - The daily service pages (/h/s/YYYY/MM/DD/...) and the pages of sacraments
- *     and other services (/h/b/..., except /h/b/sb/) get the new look: the rules
- *     under html.new-look in alwb.css, and startNewLookPage() at the end of this
- *     file (and, in the Build panels, css/dcs-new-look-panel.css).
+ *     of sacraments and services (booksindex.html).
+ *   - The new look's styles in alwb.css apply to every page from the start.
+ *     The daily service pages (/h/s/YYYY/MM/DD/...) and the pages of sacraments
+ *     and other services (/h/b/..., except /h/b/sb/) also get startNewLookPage()
+ *     at the end of this file, which rebuilds the menu bar (and, in the Build
+ *     panels, css/dcs-new-look-panel.css).
  */
 function isNewLookPage() {
   var isBook = /\/h\/b\/(?!sb\/)/i.test(window.location.pathname);
@@ -4864,16 +4865,23 @@ function getNewLookAddress() {
 }
 
 (function startNewLook() {
+  var root = document.documentElement;
   var newAddress = getNewLookAddress();
   if (newAddress) {
-    document.documentElement.style.visibility = 'hidden'; // no glimpse of the original page
+    root.style.visibility = 'hidden'; // no glimpse of the original page (alwb.css hides it from the start)
     try { window.top.location.replace(newAddress); } catch (error) { window.location.replace(newAddress); }
     return;
   }
-  if (!isNewLookPage()) return;
-  document.documentElement.classList.add('new-look'); // turns on the new look's rules in alwb.css
+  // The new styles in alwb.css apply from the start; alwb.css keeps the menu bar
+  // hidden until html.dcs-ready, because startNewLookPage rebuilds it.
+  if (!isNewLookPage()) { root.classList.add('dcs-ready'); return; }
+  root.classList.add('new-look'); // a marker only: alwb.css no longer depends on it
   // Last in line, so the page and its menu bar are complete
-  $(document).ready(function () { setTimeout(startNewLookPage, 0); });
+  $(document).ready(function () {
+    setTimeout(function () {
+      try { startNewLookPage(); } finally { root.classList.add('dcs-ready'); } // the rebuilt bar may show
+    }, 0);
+  });
 })();
 
 /**

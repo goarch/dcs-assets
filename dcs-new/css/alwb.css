@@ -57,13 +57,14 @@ span.mediaMenuItemPeople {
 }
 
 
-/* Base styles remain the same */
+/* Base styles: the new look's paper, ink and type (2026-12-18; were Arimo,
+   #f3ebe1 and black in the original design) */
 html,
 body {
-    font-family: 'Arimo', sans-serif;
+    font-family: 'Source Sans 3', 'Source Sans Pro', 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif;
     font-size: 12pt;
-    background-color: #f3ebe1;
-    color: black;
+    background-color: #F8F6F1;
+    color: #1E2436;
     height: 100%;
     margin: 0;
     padding: 0;
@@ -2379,11 +2380,14 @@ p.ephi_rubric {
 /* ============================================================
    THE NEW DCS LOOK - service pages (DRAFT)
    ------------------------------------------------------------
-   TN's design applied to the service pages ALWB makes. Formerly
-   css/dcs-new-look.css. Every rule starts with html.new-look, a class
-   alwb.js (startNewLook) puts on the service pages, so other pages
-   of the site are not affected. The text fonts are listed in
-   css/dcs-new-look-fonts.css (imported at the top of this file).
+   TN's design applied to the pages ALWB makes. Formerly
+   css/dcs-new-look.css. This site has one look, so these rules always
+   apply, from the moment a page shows. (They start with html:root,
+   which always matches: they once started with html:root, a class
+   alwb.js added only when the script ran, and html:root keeps exactly
+   the same weight, so every rule wins or loses as before.) The text
+   fonts are listed in css/dcs-new-look-fonts.css (imported at the top
+   of this file).
 
    Works together with startNewLookPage() in js/lib/alwb.js (menu
    bar, index card, language menu, side panel) and
@@ -2395,8 +2399,26 @@ p.ephi_rubric {
    ============================================================ */
 
 
+/* --- While the scripts load (DRAFT, 2026-12-18) ---
+   The styles apply at once, but alwb.js still changes the page, so these
+   stay out of sight until it is done (html.dcs-ready) and the page then
+   appears all at once, as finished, with nothing moving:
+   - the menu bar, which startNewLookPage() rebuilds;
+   - the service text (.content), above which it adds the Index card and the
+     date heading, and from which splitTable() takes the cover and credits;
+   - the old calendar, day and Sacraments pages, which lead to the new pages.
+   If a script ever fails, all of it appears anyway after 4 seconds. */
+html:root:not(.dcs-ready) .agesMenu,
+html:root:not(.dcs-ready) .content,
+html:root body:has(.index-content) {
+  visibility: hidden;
+  animation: nl-reveal 0s linear 4s forwards;
+}
+@keyframes nl-reveal { to { visibility: visible; } }
+
+
 /* --- Colors: light, then dark --- */
-html.new-look {
+html:root {
   --nl-surface: #F8F6F1;
   --nl-raised: #FFFFFF;
   --nl-bar: #EEE9DF;
@@ -2423,11 +2445,11 @@ html.new-look {
 }
 
 /* Reading surfaces (Settings), by day. Parchment, the first, is the color above */
-html.new-look:not([data-theme="dark"])[data-surface="vellum"] { --nl-surface: #F3EADD; }
-html.new-look:not([data-theme="dark"])[data-surface="linen"] { --nl-surface: #EEE9DF; }
-html.new-look:not([data-theme="dark"])[data-surface="paper"] { --nl-surface: #F8F9FA; }
+html:root:not([data-theme="dark"])[data-surface="vellum"] { --nl-surface: #F3EADD; }
+html:root:not([data-theme="dark"])[data-surface="linen"] { --nl-surface: #EEE9DF; }
+html:root:not([data-theme="dark"])[data-surface="paper"] { --nl-surface: #F8F9FA; }
 
-html.new-look[data-theme="dark"] {
+html:root[data-theme="dark"] {
   --nl-surface: #0E1828;
   --nl-raised: #102840;
   --nl-bar: #102840;
@@ -2445,16 +2467,16 @@ html.new-look[data-theme="dark"] {
   color-scheme: dark;
 }
 
-html.new-look,
-html.new-look body { background: var(--nl-surface); color: var(--nl-ink); font-family: var(--nl-ui); }
+html:root,
+html:root body { background: var(--nl-surface); color: var(--nl-ink); font-family: var(--nl-ui); }
 
-html.new-look :focus-visible { outline: 2px solid var(--nl-blue); outline-offset: 2px; }
+html:root :focus-visible { outline: 2px solid var(--nl-blue); outline-offset: 2px; }
 
 
 /* ============================================================
    1. MENU BAR
    ============================================================ */
-html.new-look .agesMenu {
+html:root .agesMenu {
   box-sizing: border-box;
   flex-wrap: nowrap;
   gap: 6px;
@@ -2465,8 +2487,8 @@ html.new-look .agesMenu {
 }
 
 /* Links and buttons in the bar: 44 px, easy to tap */
-html.new-look .agesMenu > a,
-html.new-look .nl-btn {
+html:root .agesMenu > a,
+html:root .nl-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2485,57 +2507,57 @@ html.new-look .nl-btn {
   white-space: nowrap;
   cursor: pointer;
 }
-html.new-look .agesMenu > a:hover,
-html.new-look .nl-btn:hover { background: var(--nl-hover) !important; }
+html:root .agesMenu > a:hover,
+html:root .nl-btn:hover { background: var(--nl-hover) !important; }
 
-html.new-look .agesMenu > a > i.fa,
-html.new-look .agesMenu.ages-menu-phone > a > i.fa.ages-menu-link {
+html:root .agesMenu > a > i.fa,
+html:root .agesMenu.ages-menu-phone > a > i.fa.ages-menu-link {
   color: var(--nl-blue) !important;
   background: transparent !important;
   font-size: 20px !important;
 }
 
 /* Outlined buttons (title / index, language, Build) */
-html.new-look .agesMenu > a.buildMode,
-html.new-look .nl-btn.nl-box {
+html:root .agesMenu > a.buildMode,
+html:root .nl-btn.nl-box {
   padding: 0 12px;
   border: 1px solid var(--nl-edge);
   background: var(--nl-raised) !important;
 }
-html.new-look .agesMenu > a.buildMode:hover,
-html.new-look .nl-btn.nl-box:hover { background: var(--nl-tint) !important; }
-html.new-look .nl-btn[aria-expanded="true"],
-html.new-look.nl-build-open .agesMenu > a.buildMode {
+html:root .agesMenu > a.buildMode:hover,
+html:root .nl-btn.nl-box:hover { background: var(--nl-tint) !important; }
+html:root .nl-btn[aria-expanded="true"],
+html:root.nl-build-open .agesMenu > a.buildMode {
   background: var(--nl-selbg) !important;
   box-shadow: inset 0 0 0 1px var(--nl-sel);
 }
 
 /* Their words come from data-label, so "Find" does not count them */
-html.new-look [data-label]::after { content: attr(data-label); }
+html:root [data-label]::after { content: attr(data-label); }
 
-html.new-look .nl-back { font-weight: 600; }
-html.new-look .nl-back::before { content: '\2039'; margin-right: 5px; font-size: 22px; line-height: 1; }
+html:root .nl-back { font-weight: 600; }
+html:root .nl-back::before { content: '\2039'; margin-right: 5px; font-size: 22px; line-height: 1; }
 
-html.new-look .nl-title-btn { flex: 0 1 auto; min-width: 0; gap: 8px; color: var(--nl-ink) !important; }
-html.new-look .nl-title-btn .nl-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 700; font-size: 17px; line-height: 1.4; }
-html.new-look .nl-title-btn .nl-word,
-html.new-look .nl-title-btn .nl-icon { color: var(--nl-blue); }
-html.new-look .nl-icon { display: inline-flex; }
-html.new-look .nl-title-btn[disabled] { border-color: transparent; background: transparent !important; cursor: default; }
-html.new-look .nl-title-btn[disabled] .nl-word,
-html.new-look .nl-title-btn[disabled] .nl-caret,
-html.new-look .nl-title-btn[disabled] .nl-icon { display: none; }
-html.new-look .nl-caret { color: var(--nl-blue); font-size: 12px; }
-html.new-look .nl-caret::after { content: '\25BE'; }
+html:root .nl-title-btn { flex: 0 1 auto; min-width: 0; gap: 8px; color: var(--nl-ink) !important; }
+html:root .nl-title-btn .nl-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 700; font-size: 17px; line-height: 1.4; }
+html:root .nl-title-btn .nl-word,
+html:root .nl-title-btn .nl-icon { color: var(--nl-blue); }
+html:root .nl-icon { display: inline-flex; }
+html:root .nl-title-btn[disabled] { border-color: transparent; background: transparent !important; cursor: default; }
+html:root .nl-title-btn[disabled] .nl-word,
+html:root .nl-title-btn[disabled] .nl-caret,
+html:root .nl-title-btn[disabled] .nl-icon { display: none; }
+html:root .nl-caret { color: var(--nl-blue); font-size: 12px; }
+html:root .nl-caret::after { content: '\25BE'; }
 
-html.new-look .nl-sizes { display: inline-flex; flex: 0 0 auto; }
-html.new-look .nl-sizes .nl-btn { min-width: 40px; font-weight: 700; }
-html.new-look .nl-grow { flex: 1 1 0; }
+html:root .nl-sizes { display: inline-flex; flex: 0 0 auto; }
+html:root .nl-sizes .nl-btn { min-width: 40px; font-weight: 700; }
+html:root .nl-grow { flex: 1 1 0; }
 
 /* Build / Print button: one line */
-html.new-look .agesMenu > a.buildMode > i.fa,
-html.new-look .agesMenu.ages-menu-phone > a.buildMode > i.fa.ages-menu-link { font: inherit !important; }
-html.new-look .agesMenu a.buildMode span.build-mode-label {
+html:root .agesMenu > a.buildMode > i.fa,
+html:root .agesMenu.ages-menu-phone > a.buildMode > i.fa.ages-menu-link { font: inherit !important; }
+html:root .agesMenu a.buildMode span.build-mode-label {
   display: inline;
   padding: 0;
   border: 0;
@@ -2544,13 +2566,13 @@ html.new-look .agesMenu a.buildMode span.build-mode-label {
   font: 600 15px/1 var(--nl-ui);
   letter-spacing: 0;
 }
-html.new-look .agesMenu a.buildMode span.build-mode-label span { display: inline; line-height: 1; }
-html.new-look .agesMenu a.buildMode .build-mode-line1::after { content: ' / '; }
+html:root .agesMenu a.buildMode span.build-mode-label span { display: inline; line-height: 1; }
+html:root .agesMenu a.buildMode .build-mode-line1::after { content: ' / '; }
 
 /* Drop-down menus: language, and the site menu */
-html.new-look .nl-menuwrap { position: relative; flex: 0 0 auto; }
-html.new-look .nl-menu,
-html.new-look #jqm-dropdown-pages > ul.jqm-dropdown-menu {
+html:root .nl-menuwrap { position: relative; flex: 0 0 auto; }
+html:root .nl-menu,
+html:root #jqm-dropdown-pages > ul.jqm-dropdown-menu {
   box-sizing: border-box;
   min-width: 200px;
   margin: 0;
@@ -2561,20 +2583,20 @@ html.new-look #jqm-dropdown-pages > ul.jqm-dropdown-menu {
   box-shadow: 0 8px 24px rgba(0, 0, 0, .18);
   font-size: 15px !important;
 }
-html.new-look .nl-menu { position: absolute; z-index: 8; top: calc(100% + 4px); left: 0; }
-html.new-look .nl-menu[hidden] { display: none; }
-html.new-look #jqm-dropdown-pages {
+html:root .nl-menu { position: absolute; z-index: 8; top: calc(100% + 4px); left: 0; }
+html:root .nl-menu[hidden] { display: none; }
+html:root #jqm-dropdown-pages {
   position: absolute;
   top: calc(100% + 4px) !important;
   right: 8px;
   left: auto !important;
   margin: 0;
 }
-html.new-look #jqm-dropdown-pages::before,
-html.new-look #jqm-dropdown-pages::after { display: none; }
+html:root #jqm-dropdown-pages::before,
+html:root #jqm-dropdown-pages::after { display: none; }
 
-html.new-look .nl-menu > a,
-html.new-look #jqm-dropdown-pages li > a {
+html:root .nl-menu > a,
+html:root #jqm-dropdown-pages li > a {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -2587,28 +2609,28 @@ html.new-look #jqm-dropdown-pages li > a {
   text-decoration: none;
   white-space: nowrap;
 }
-html.new-look .nl-menu > a:hover,
-html.new-look #jqm-dropdown-pages li > a:hover { background: var(--nl-tint) !important; color: var(--nl-ink) !important; }
-html.new-look #jqm-dropdown-pages li { background: transparent !important; line-height: 1.3; }
-html.new-look #jqm-dropdown-pages li > a > i.fa {
+html:root .nl-menu > a:hover,
+html:root #jqm-dropdown-pages li > a:hover { background: var(--nl-tint) !important; color: var(--nl-ink) !important; }
+html:root #jqm-dropdown-pages li { background: transparent !important; line-height: 1.3; }
+html:root #jqm-dropdown-pages li > a > i.fa {
   background: transparent !important;
   color: inherit !important;
   font-size: 15px !important;
   font-family: FontAwesome, var(--nl-ui);
   font-weight: 600;
 }
-html.new-look #jqm-dropdown-pages li > a > i.fa::before { display: inline-block; width: 22px; color: var(--nl-blue); font-weight: 400; }
-html.new-look #jqm-dropdown-pages .jqm-dropdown-divider { border-top-color: var(--nl-rule); }
+html:root #jqm-dropdown-pages li > a > i.fa::before { display: inline-block; width: 22px; color: var(--nl-blue); font-weight: 400; }
+html:root #jqm-dropdown-pages .jqm-dropdown-divider { border-top-color: var(--nl-rule); }
 /* The bar has its own Day / Night button */
-html.new-look #jqm-dropdown-pages li:has(> a.dayMode) { display: none; }
+html:root #jqm-dropdown-pages li:has(> a.dayMode) { display: none; }
 @media (min-width: 600px) {
   /* ... and its own A- / A+ buttons, except on phones */
-  html.new-look #jqm-dropdown-pages li:has(> a.increaseFont),
-  html.new-look #jqm-dropdown-pages li:has(> a.decreaseFont) { display: none; }
+  html:root #jqm-dropdown-pages li:has(> a.increaseFont),
+  html:root #jqm-dropdown-pages li:has(> a.decreaseFont) { display: none; }
 }
 
 /* Language menu: the G / B / E buttons of the original bar */
-html.new-look .nl-menu > a.ages-view-btn::before {
+html:root .nl-menu > a.ages-view-btn::before {
   content: '';
   box-sizing: border-box;
   width: 18px;
@@ -2616,14 +2638,14 @@ html.new-look .nl-menu > a.ages-view-btn::before {
   border: 2px solid var(--nl-edge);
   border-radius: 50%;
 }
-html.new-look .nl-menu > a.ages-view-btn.active::before { border-color: var(--nl-sel); background: var(--nl-sel); box-shadow: inset 0 0 0 3px var(--nl-raised); }
-html.new-look .nl-lang-word { color: var(--nl-muted); font-weight: 600; }
-html.new-look .nl-lang-btn { gap: 8px; color: var(--nl-ink) !important; }
-html.new-look .nl-lang-btn .nl-short { display: none; }
+html:root .nl-menu > a.ages-view-btn.active::before { border-color: var(--nl-sel); background: var(--nl-sel); box-shadow: inset 0 0 0 3px var(--nl-raised); }
+html:root .nl-lang-word { color: var(--nl-muted); font-weight: 600; }
+html:root .nl-lang-btn { gap: 8px; color: var(--nl-ink) !important; }
+html:root .nl-lang-btn .nl-short { display: none; }
 
 /* Find: a strip under the bar, opened with the magnifying glass */
-html.new-look .agesMenu .vs-find-container { display: none; }
-html.new-look.nl-search-open .agesMenu .vs-find-container {
+html:root .agesMenu .vs-find-container { display: none; }
+html:root.nl-search-open .agesMenu .vs-find-container {
   display: flex;
   position: absolute;
   top: 100%;
@@ -2643,21 +2665,21 @@ html.new-look.nl-search-open .agesMenu .vs-find-container {
   box-shadow: 0 16px 36px rgba(0, 0, 0, .22);
   font-family: var(--nl-ui);
 }
-html.new-look .vs-find-input-wrapper { height: 44px; padding: 0 4px; border: 1px solid var(--nl-edge); border-radius: 8px; background: var(--nl-surface); }
-html.new-look .vs-find-input-wrapper:focus-within { border-color: var(--nl-blue); }
-html.new-look .agesMenu .vs-find-input { width: 210px; height: 40px; padding: 0 8px; color: var(--nl-ink); font: 500 16px var(--nl-ui); }
-html.new-look .vs-option-btn,
-html.new-look .vs-nav-btn { min-width: 40px; height: 40px; border-radius: 8px; color: var(--nl-blue); font: 600 14px var(--nl-ui); }
-html.new-look .vs-nav-btn { height: 44px; }
-html.new-look .vs-option-btn:hover,
-html.new-look .vs-nav-btn:hover { background: var(--nl-tint); }
-html.new-look .vs-option-btn.active { border-color: var(--nl-sel); background: var(--nl-sel); color: var(--nl-onsel); }
-html.new-look .vs-status-text { align-self: center; margin: 0 6px; color: var(--nl-muted); font: 600 14px var(--nl-ui); }
-html.new-look mark.vs-search-highlight { border-radius: 2px; background: var(--nl-mark) !important; color: #000000 !important; }
-html.new-look mark.vs-search-highlight.current-match { background: var(--nl-mark-now) !important; color: #000000 !important; outline: 2px solid var(--nl-blue); }
+html:root .vs-find-input-wrapper { height: 44px; padding: 0 4px; border: 1px solid var(--nl-edge); border-radius: 8px; background: var(--nl-surface); }
+html:root .vs-find-input-wrapper:focus-within { border-color: var(--nl-blue); }
+html:root .agesMenu .vs-find-input { width: 210px; height: 40px; padding: 0 8px; color: var(--nl-ink); font: 500 16px var(--nl-ui); }
+html:root .vs-option-btn,
+html:root .vs-nav-btn { min-width: 40px; height: 40px; border-radius: 8px; color: var(--nl-blue); font: 600 14px var(--nl-ui); }
+html:root .vs-nav-btn { height: 44px; }
+html:root .vs-option-btn:hover,
+html:root .vs-nav-btn:hover { background: var(--nl-tint); }
+html:root .vs-option-btn.active { border-color: var(--nl-sel); background: var(--nl-sel); color: var(--nl-onsel); }
+html:root .vs-status-text { align-self: center; margin: 0 6px; color: var(--nl-muted); font: 600 14px var(--nl-ui); }
+html:root mark.vs-search-highlight { border-radius: 2px; background: var(--nl-mark) !important; color: #000000 !important; }
+html:root mark.vs-search-highlight.current-match { background: var(--nl-mark-now) !important; color: #000000 !important; outline: 2px solid var(--nl-blue); }
 
 /* Index drawer, opened with the service name */
-html.new-look .nl-drawer {
+html:root .nl-drawer {
   position: absolute;
   z-index: 9;
   top: 100%;
@@ -2674,7 +2696,7 @@ html.new-look .nl-drawer {
   background: var(--nl-raised) !important;
   box-shadow: 0 16px 36px rgba(0, 0, 0, .22);
 }
-html.new-look .nl-drawer button {
+html:root .nl-drawer button {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -2689,27 +2711,27 @@ html.new-look .nl-drawer button {
   text-align: left;
   cursor: pointer;
 }
-html.new-look .nl-drawer button:hover { background: var(--nl-tint); }
-html.new-look .nl-drawer .nl-num { flex: 0 0 26px; color: var(--nl-muted); font-size: 12px; }
-html.new-look .nl-drawer button:first-child { border-bottom: 1px solid var(--nl-rule); border-radius: 8px 8px 0 0; margin-bottom: 4px; }
+html:root .nl-drawer button:hover { background: var(--nl-tint); }
+html:root .nl-drawer .nl-num { flex: 0 0 26px; color: var(--nl-muted); font-size: 12px; }
+html:root .nl-drawer button:first-child { border-bottom: 1px solid var(--nl-rule); border-radius: 8px 8px 0 0; margin-bottom: 4px; }
 
 /* "New: Build ..." notice */
-html.new-look #build-mode-notice {
+html:root #build-mode-notice {
   border: 1px solid var(--nl-edge);
   border-radius: 10px;
   background: var(--nl-raised) !important;
   color: var(--nl-ink) !important;
   font: 400 15px/1.45 var(--nl-ui);
 }
-html.new-look #build-mode-notice b,
-html.new-look #build-mode-notice .notice-close { color: var(--nl-blue) !important; }
-html.new-look #build-mode-notice .notice-arrow { top: -9px; border-color: var(--nl-edge); border-width: 1px; background: var(--nl-raised) !important; }
+html:root #build-mode-notice b,
+html:root #build-mode-notice .notice-close { color: var(--nl-blue) !important; }
+html:root #build-mode-notice .notice-arrow { top: -9px; border-color: var(--nl-edge); border-width: 1px; background: var(--nl-raised) !important; }
 
 
 /* ============================================================
    2. INDEX CARD AND HEADING ABOVE THE TEXT
    ============================================================ */
-html.new-look #LoB {
+html:root #LoB {
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -2724,15 +2746,15 @@ html.new-look #LoB {
   column-gap: 24px;
   counter-reset: nl-part;
 }
-html.new-look #LoB p.lobTitle {
+html:root #LoB p.lobTitle {
   column-span: all;
   margin: 0 0 6px;
   color: var(--nl-ink);
   font: 700 16px/36px var(--nl-ui);
   text-align: left;
 }
-html.new-look #LoB p.bookmarklink { margin: 0; break-inside: avoid; counter-increment: nl-part; font: inherit; text-align: left; }
-html.new-look #LoB p.bookmarklink a {
+html:root #LoB p.bookmarklink { margin: 0; break-inside: avoid; counter-increment: nl-part; font: inherit; text-align: left; }
+html:root #LoB p.bookmarklink a {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -2742,11 +2764,11 @@ html.new-look #LoB p.bookmarklink a {
   color: var(--nl-ink) !important;
   text-decoration: none;
 }
-html.new-look #LoB p.bookmarklink a:hover { background: var(--nl-tint); }
-html.new-look #LoB p.bookmarklink a::before { content: counter(nl-part); flex: 0 0 26px; color: var(--nl-muted); font-size: 12px; }
+html:root #LoB p.bookmarklink a:hover { background: var(--nl-tint); }
+html:root #LoB p.bookmarklink a::before { content: counter(nl-part); flex: 0 0 26px; color: var(--nl-muted); font-size: 12px; }
 
 /* "Books and sources": shows the list that heads the service text */
-html.new-look .nl-sources-btn {
+html:root .nl-sources-btn {
   min-height: 36px;
   padding: 0 12px;
   border: 1px solid var(--nl-edge);
@@ -2756,12 +2778,12 @@ html.new-look .nl-sources-btn {
   font: 600 14px/1 var(--nl-ui);
   cursor: pointer;
 }
-html.new-look .nl-sources-btn:hover { background: var(--nl-tint); }
-html.new-look .nl-sources-btn[aria-pressed="true"] { border-color: var(--nl-sel); background: var(--nl-sel); color: var(--nl-onsel); }
-html.new-look .nl-tools { display: flex; align-items: center; gap: 6px; }
-html.new-look #LoB .nl-tools { position: absolute; top: 12px; right: 14px; }
-html.new-look .nl-sources-row .nl-tools { justify-content: center; }
-html.new-look .nl-tool { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; padding: 0 8px; }
+html:root .nl-sources-btn:hover { background: var(--nl-tint); }
+html:root .nl-sources-btn[aria-pressed="true"] { border-color: var(--nl-sel); background: var(--nl-sel); color: var(--nl-onsel); }
+html:root .nl-tools { display: flex; align-items: center; gap: 6px; }
+html:root #LoB .nl-tools { position: absolute; top: 12px; right: 14px; }
+html:root .nl-sources-row .nl-tools { justify-content: center; }
+html:root .nl-tool { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; padding: 0 8px; }
 
 /* QR code of the service, for others to scan; and the short notice after "Share" */
 .nl-qr { position: fixed; inset: 0; z-index: 3000; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(20, 24, 36, .72); }
@@ -2769,12 +2791,12 @@ html.new-look .nl-tool { display: inline-flex; align-items: center; justify-cont
 .nl-qr-card p { margin: 0; color: #1E2436; font: 700 17px/1.3 var(--nl-ui); text-align: center; }
 .nl-qr-card p.nl-qr-address { color: #4F473A; font: 400 13px/1.4 var(--nl-ui); word-break: break-all; }
 .nl-qr-image svg { display: block; width: min(80vw, 56vh, 460px); height: auto; shape-rendering: crispEdges; }
-html.new-look .nl-qr .nl-sources-btn { min-height: 44px; padding: 0 22px; border-color: rgba(79, 71, 58, .62); background: #FFFFFF; color: #174985; font-size: 16px; }
+html:root .nl-qr .nl-sources-btn { min-height: 44px; padding: 0 22px; border-color: rgba(79, 71, 58, .62); background: #FFFFFF; color: #174985; font-size: 16px; }
 .nl-tip { position: fixed; left: 50%; bottom: 24px; z-index: 3000; transform: translateX(-50%); padding: 12px 18px; border-radius: 10px; background: #1E2436; color: #F8F9FA; font: 600 15px/1.3 var(--nl-ui); }
-@media print { .nl-qr, .nl-tip, html.new-look .nl-tools { display: none !important; } }
+@media print { .nl-qr, .nl-tip, html:root .nl-tools { display: none !important; } }
 
-html.new-look #nl-heading { display: flex; flex-wrap: wrap; max-width: 1100px; margin: 0 auto; text-align: center; }
-html.new-look #nl-heading .nl-date {
+html:root #nl-heading { display: flex; flex-wrap: wrap; max-width: 1100px; margin: 0 auto; text-align: center; }
+html:root #nl-heading .nl-date {
   flex: 1 1 0;
   min-width: 0;
   padding: 0 12px 6px;
@@ -2783,15 +2805,15 @@ html.new-look #nl-heading .nl-date {
   letter-spacing: .04em;
   text-transform: uppercase;
 }
-html.new-look.nl-view-gr #nl-heading .nl-date[lang="en"],
-html.new-look.nl-view-en #nl-heading .nl-date[lang="el"] { display: none; }
-html.new-look #nl-heading .nl-sources-row { flex: 1 0 100%; padding-bottom: 10px; }
+html:root.nl-view-gr #nl-heading .nl-date[lang="en"],
+html:root.nl-view-en #nl-heading .nl-date[lang="el"] { display: none; }
+html:root #nl-heading .nl-sources-row { flex: 1 0 100%; padding-bottom: 10px; }
 
 
 /* ============================================================
    3. THE SERVICE TEXT
    ============================================================ */
-html.new-look .content {
+html:root .content {
   top: 0 !important;
   box-sizing: border-box;
   margin: 0;
@@ -2802,66 +2824,66 @@ html.new-look .content {
   font: 400 var(--nl-fs)/1.6 var(--nl-face) !important;
   overflow-wrap: break-word;
 }
-html.new-look .content tr,
-html.new-look .content p { scroll-margin-top: calc(var(--nl-bar-h) + 8px); }
+html:root .content tr,
+html:root .content p { scroll-margin-top: calc(var(--nl-bar-h) + 8px); }
 
-html.new-look .content table { width: 100%; max-width: 1100px; margin: 0 auto; table-layout: fixed; }
-html.new-look .content td { width: 50%; padding: 0; border: 0 !important; vertical-align: top; background: transparent !important; }
-html.new-look .content td.leftCell { padding-right: 18px; font-family: var(--nl-face-el); }
-html.new-look .content td.rightCell { padding-left: 18px; font-family: var(--nl-face); }
-html.new-look.nl-left-english .content td.leftCell { font-family: var(--nl-face); }
-html.new-look.nl-view-gr .content td,
-html.new-look.nl-view-en .content td { width: 100%; padding: 0; }
-html.new-look .content tr { background: transparent !important; }
+html:root .content table { width: 100%; max-width: 1100px; margin: 0 auto; table-layout: fixed; }
+html:root .content td { width: 50%; padding: 0; border: 0 !important; vertical-align: top; background: transparent !important; }
+html:root .content td.leftCell { padding-right: 18px; font-family: var(--nl-face-el); }
+html:root .content td.rightCell { padding-left: 18px; font-family: var(--nl-face); }
+html:root.nl-left-english .content td.leftCell { font-family: var(--nl-face); }
+html:root.nl-view-gr .content td,
+html:root.nl-view-en .content td { width: 100%; padding: 0; }
+html:root .content tr { background: transparent !important; }
 
-html.new-look .content a { color: var(--nl-blue); }
+html:root .content a { color: var(--nl-blue); }
 
 /* Paragraphs */
 /* alwb.css decides what each class means (color, size, weight, alignment, hidden or
    not). This look changes only the classes it names below. So this first rule is kept
    as weak as the plain "p" rule of alwb.css, which it replaces: :where() adds no
    weight, and every p.someclass rule in alwb.css still wins over it. */
-:where(html.new-look .content) p { margin: 0 0 .35em; color: inherit; font-size: 1em; line-height: inherit; }
+:where(html:root .content) p { margin: 0 0 .35em; color: inherit; font-size: 1em; line-height: inherit; }
 /* The reading fonts apply to every class */
-html.new-look .content p { font-family: inherit; }
+html:root .content p { font-family: inherit; }
 /* Night: black or dark text of a class not named below would be unreadable */
-html.new-look[data-theme="dark"] .content p { color: var(--nl-ink); }
+html:root[data-theme="dark"] .content p { color: var(--nl-ink); }
 
 /* Classes that keep their alwb.css size and layout, in this look's fonts and colors */
-html.new-look .content :is(p.smalldesig, p.smallcenter, p.date_setting, p.title, p.titlezero, p.missaltitle, p.name) { font-family: var(--nl-ui); }
-html.new-look .content :is(p.smalldesig, p.smallcenter, p.date_setting, p.titlezero, p.missaltitle, p.name, p.prayeroptional, p.synaxarionversetitle, p.synaxarionnarrationtitle, p.synaxarionnote) { color: var(--nl-rubric); }
-html.new-look .content :is(p.iambiccanon1, p.iambiccanon234, p.iambiccanon5, p.synaxarioncommemoration)::first-letter { color: var(--nl-rubric); }
-html.new-look .content :is(p.prayersbeforecommunionlink, p.pbc-toggle-btn) { color: var(--nl-blue); }
-html.new-look .content :is(p.alttext, p.typikonomitted, p.typikoncenteromitted) { background-color: var(--nl-tint); }
+html:root .content :is(p.smalldesig, p.smallcenter, p.date_setting, p.title, p.titlezero, p.missaltitle, p.name) { font-family: var(--nl-ui); }
+html:root .content :is(p.smalldesig, p.smallcenter, p.date_setting, p.titlezero, p.missaltitle, p.name, p.prayeroptional, p.synaxarionversetitle, p.synaxarionnarrationtitle, p.synaxarionnote) { color: var(--nl-rubric); }
+html:root .content :is(p.iambiccanon1, p.iambiccanon234, p.iambiccanon5, p.synaxarioncommemoration)::first-letter { color: var(--nl-rubric); }
+html:root .content :is(p.prayersbeforecommunionlink, p.pbc-toggle-btn) { color: var(--nl-blue); }
+html:root .content :is(p.alttext, p.typikonomitted, p.typikoncenteromitted) { background-color: var(--nl-tint); }
 
-html.new-look .content p.actor,
-html.new-look .content p.actorinaudible {
+html:root .content p.actor,
+html:root .content p.actorinaudible {
   margin: .5em 0 .15em;
   color: var(--nl-rubric);
   font: 700 1em/1.35 var(--nl-ui);
   text-indent: 0;
 }
-html.new-look .content p.actor::first-letter,
-html.new-look .content p.actorinaudible::first-letter { font-size: 118%; }
-html.new-look .content span.actorwithdialog { color: var(--nl-rubric); font: 700 1em/1.3 var(--nl-ui); }
+html:root .content p.actor::first-letter,
+html:root .content p.actorinaudible::first-letter { font-size: 118%; }
+html:root .content span.actorwithdialog { color: var(--nl-rubric); font: 700 1em/1.3 var(--nl-ui); }
 
-html.new-look .content :is(p.dialog, p.dialogzero, p.dialogwithactor, p.prayer, p.prayerzero, p.reading, p.readingzero, p.verse, p.chant, p.hymn, p.heirmos, p.hymnlinefirst, p.hymnlinemiddle, p.hymnlinelast, p.inaudible) {
+html:root .content :is(p.dialog, p.dialogzero, p.dialogwithactor, p.prayer, p.prayerzero, p.reading, p.readingzero, p.verse, p.chant, p.hymn, p.heirmos, p.hymnlinefirst, p.hymnlinemiddle, p.hymnlinelast, p.inaudible) {
   font-size: 1em;
   line-height: 1.6;
 }
-html.new-look .content :is(p.dialog, p.dialogzero, p.prayer, p.prayerzero, p.reading, p.readingzero, p.verse, p.inaudible, p.rubric, p.actorinaudible) { text-indent: 1.25em; }
-html.new-look .content :is(p.dialog, p.dialogwithactor, p.prayer, p.reading, p.chant, p.hymn, p.heirmos) { margin-bottom: .5em; }
-html.new-look .content :is(p.dialogzero, p.prayerzero, p.readingzero, p.hymnlinefirst, p.hymnlinemiddle) { margin-bottom: 0; }
-html.new-look .content p.inaudible { font-size: .95em; }
-html.new-look .content p.verse { font-style: italic; }
-html.new-look .content p.rubric { color: var(--nl-rubric); font-size: .9em; font-style: italic; }
+html:root .content :is(p.dialog, p.dialogzero, p.prayer, p.prayerzero, p.reading, p.readingzero, p.verse, p.inaudible, p.rubric, p.actorinaudible) { text-indent: 1.25em; }
+html:root .content :is(p.dialog, p.dialogwithactor, p.prayer, p.reading, p.chant, p.hymn, p.heirmos) { margin-bottom: .5em; }
+html:root .content :is(p.dialogzero, p.prayerzero, p.readingzero, p.hymnlinefirst, p.hymnlinemiddle) { margin-bottom: 0; }
+html:root .content p.inaudible { font-size: .95em; }
+html:root .content p.verse { font-style: italic; }
+html:root .content p.rubric { color: var(--nl-rubric); font-size: .9em; font-style: italic; }
 
 /* Large red first letter of hymns */
-html.new-look .content :is(p.hymn, p.chant, p.heirmos, p.hymnlinefirst) { text-indent: 0; }
-html.new-look .content p.hymn::first-letter,
-html.new-look .content p.chant::first-letter,
-html.new-look .content p.heirmos::first-letter,
-html.new-look .content p.hymnlinefirst::first-letter {
+html:root .content :is(p.hymn, p.chant, p.heirmos, p.hymnlinefirst) { text-indent: 0; }
+html:root .content p.hymn::first-letter,
+html:root .content p.chant::first-letter,
+html:root .content p.heirmos::first-letter,
+html:root .content p.hymnlinefirst::first-letter {
   -webkit-initial-letter: normal;
   initial-letter: normal;
   float: left;
@@ -2874,32 +2896,32 @@ html.new-look .content p.hymnlinefirst::first-letter {
 }
 
 /* Titles and headings */
-html.new-look .content :is(p.mode, p.designation, p.noprintdesig) {
+html:root .content :is(p.mode, p.designation, p.noprintdesig) {
   margin: .4em 0 .35em;
   color: var(--nl-rubric);
   font: 700 .95em/1.4 var(--nl-ui);
   text-align: center;
 }
-html.new-look .content p.noprintdesig { font-weight: 400; }
-html.new-look .content p.mixed { margin: .4em 0 .35em; font: 400 .95em/1.4 var(--nl-ui); text-align: center; }
-html.new-look .content p.mixed.nl-sec { margin: 1.1em 0 .5em; font-weight: 700; letter-spacing: .03em; }
-html.new-look .content p.nl-sec :is(span.smaller, span.smallred, span.smallredbold) { font-size: 1em; font-weight: inherit; }
-html.new-look .content p.nl-sec:has(> span.smallred) { margin-top: .7em; font-size: .85em; }
-html.new-look .content p.nl-title { margin: .1em 0 .5em; font: 700 1.2em/1.35 var(--nl-ui); letter-spacing: .02em; color: var(--nl-rubric); text-align: center; }
-html.new-look .content p.nl-rule { display: none; }
-html.new-look .content :is(p.melody, p.greekmelody) { margin: 3px 0 0; color: var(--nl-rubric); font: italic 400 .8em/1.4 var(--nl-ui); text-align: center; }
-html.new-look .content p.chapverse { margin: 0; color: var(--nl-rubric); font-size: .8em; font-style: italic; line-height: 1.4; text-align: center; }
-html.new-look .content p.smallcenterboldred { margin: 3px 0; color: var(--nl-rubric); font: 700 .7em/1.4 var(--nl-ui); text-align: center; }
+html:root .content p.noprintdesig { font-weight: 400; }
+html:root .content p.mixed { margin: .4em 0 .35em; font: 400 .95em/1.4 var(--nl-ui); text-align: center; }
+html:root .content p.mixed.nl-sec { margin: 1.1em 0 .5em; font-weight: 700; letter-spacing: .03em; }
+html:root .content p.nl-sec :is(span.smaller, span.smallred, span.smallredbold) { font-size: 1em; font-weight: inherit; }
+html:root .content p.nl-sec:has(> span.smallred) { margin-top: .7em; font-size: .85em; }
+html:root .content p.nl-title { margin: .1em 0 .5em; font: 700 1.2em/1.35 var(--nl-ui); letter-spacing: .02em; color: var(--nl-rubric); text-align: center; }
+html:root .content p.nl-rule { display: none; }
+html:root .content :is(p.melody, p.greekmelody) { margin: 3px 0 0; color: var(--nl-rubric); font: italic 400 .8em/1.4 var(--nl-ui); text-align: center; }
+html:root .content p.chapverse { margin: 0; color: var(--nl-rubric); font-size: .8em; font-style: italic; line-height: 1.4; text-align: center; }
+html:root .content p.smallcenterboldred { margin: 3px 0; color: var(--nl-rubric); font: 700 .7em/1.4 var(--nl-ui); text-align: center; }
 
 /* Words in rubric color, in the one red of this look */
-html.new-look .content :is(span.boldred, span.red, span.bigred, span.bolditalicsred, span.italicsred, span.goared, span.smallred, span.smallreditalic, span.smallredbold, span.smallreditalicbold, span.rubric, span.rubricnopdf, span.designation, span.mode, span.melody, span.chapverse, span.reference, span.anum, span.troparionfirstletter, span.troparionlinefirstletter) { color: var(--nl-rubric); }
-html.new-look .content :is(span.smallred, span.smallreditalic, span.smallredbold, span.smallreditalicbold) { font-family: var(--nl-ui); }
-html.new-look .content :is(span.black, span.bigblack, span.italicsblack) { color: var(--nl-ink); }
-html.new-look .content span.blue { color: var(--nl-blue); }
-html.new-look[data-theme="dark"] .content :is(span.optional, p.prayeroptional) { color: var(--nl-rubric); }
+html:root .content :is(span.boldred, span.red, span.bigred, span.bolditalicsred, span.italicsred, span.goared, span.smallred, span.smallreditalic, span.smallredbold, span.smallreditalicbold, span.rubric, span.rubricnopdf, span.designation, span.mode, span.melody, span.chapverse, span.reference, span.anum, span.troparionfirstletter, span.troparionlinefirstletter) { color: var(--nl-rubric); }
+html:root .content :is(span.smallred, span.smallreditalic, span.smallredbold, span.smallreditalicbold) { font-family: var(--nl-ui); }
+html:root .content :is(span.black, span.bigblack, span.italicsblack) { color: var(--nl-ink); }
+html:root .content span.blue { color: var(--nl-blue); }
+html:root[data-theme="dark"] .content :is(span.optional, p.prayeroptional) { color: var(--nl-rubric); }
 
 /* Rubrics and footnotes of the Hieratikon, when they are shown */
-html.new-look .content :is(p.ephi_rubric, p.ephi_note) {
+html:root .content :is(p.ephi_rubric, p.ephi_note) {
   border: 1px solid var(--nl-edge);
   border-radius: 8px;
   background: var(--nl-raised);
@@ -2907,22 +2929,22 @@ html.new-look .content :is(p.ephi_rubric, p.ephi_note) {
   font-family: inherit;
   font-size: .9em;
 }
-html.new-look .content p.ephi_rubric { color: var(--nl-rubric); }
+html:root .content p.ephi_rubric { color: var(--nl-rubric); }
 
 /* Versions and sources: only after "Show/Hide Versions & Sources" */
-html.new-look .content span.versiondesignation { float: none; margin-left: .25em; color: var(--nl-muted); font: 400 .55em/1 var(--nl-ui); vertical-align: super; white-space: nowrap; }
-html.new-look .content :is(p.source, p.source0, p.source1) { position: static; height: auto; color: var(--nl-muted); font-size: .75em; }
-html.new-look .content :is(span.versiondesignation, p.source, p.source0, p.source1):not([style*="visible"]) { display: none; }
+html:root .content span.versiondesignation { float: none; margin-left: .25em; color: var(--nl-muted); font: 400 .55em/1 var(--nl-ui); vertical-align: super; white-space: nowrap; }
+html:root .content :is(p.source, p.source0, p.source1) { position: static; height: auto; color: var(--nl-muted); font-size: .75em; }
+html:root .content :is(span.versiondesignation, p.source, p.source0, p.source1):not([style*="visible"]) { display: none; }
 
 /* List of books and sources at the head of the text */
-html.new-look .content :is(p.servicesourcestitle, p.servicesources, p.servicesourcessection) { display: none; }
-html.new-look.nl-show-sources .content :is(p.servicesourcestitle, p.servicesources, p.servicesourcessection) { display: block; margin: 0 0 .15em; font: 400 .8em/1.45 var(--nl-ui); text-align: left; }
-html.new-look.nl-show-sources .content p.servicesourcestitle { font-weight: 700; }
-html.new-look.nl-show-sources .content p.servicesources { color: var(--nl-rubric); font-weight: 700; margin-top: .4em; }
-html.new-look.nl-show-sources .content p.servicesourcessection { padding-left: 1em; }
+html:root .content :is(p.servicesourcestitle, p.servicesources, p.servicesourcessection) { display: none; }
+html:root.nl-show-sources .content :is(p.servicesourcestitle, p.servicesources, p.servicesourcessection) { display: block; margin: 0 0 .15em; font: 400 .8em/1.45 var(--nl-ui); text-align: left; }
+html:root.nl-show-sources .content p.servicesourcestitle { font-weight: 700; }
+html:root.nl-show-sources .content p.servicesources { color: var(--nl-rubric); font-weight: 700; margin-top: .4em; }
+html:root.nl-show-sources .content p.servicesourcessection { padding-left: 1em; }
 
 /* Sections that open and close (Memorial Service, extra petitions ...) */
-html.new-look .content :is(p.bmc_collapse, p.emc_collapse) {
+html:root .content :is(p.bmc_collapse, p.emc_collapse) {
   margin: .4em 0 .8em;
   padding: 10px;
   border-radius: 8px;
@@ -2931,14 +2953,14 @@ html.new-look .content :is(p.bmc_collapse, p.emc_collapse) {
   text-align: center;
   text-indent: 0;
 }
-html.new-look .content :is(p.bmc_collapse, p.emc_collapse) span { color: inherit; }
-html.new-look .content :is(p.bmc_collapse, p.emc_collapse):hover { background: var(--nl-tint); }
-html.new-look .content p.bmc_collapse::before { content: '\25B8\00A0'; }
-html.new-look .content p.emc_collapse::before { content: '\25B4\00A0'; }
+html:root .content :is(p.bmc_collapse, p.emc_collapse) span { color: inherit; }
+html:root .content :is(p.bmc_collapse, p.emc_collapse):hover { background: var(--nl-tint); }
+html:root .content p.bmc_collapse::before { content: '\25B8\00A0'; }
+html:root .content p.emc_collapse::before { content: '\25B4\00A0'; }
 
 /* Scores and recordings */
-html.new-look .content .media-group { position: relative; display: flex; justify-content: center; gap: 6px; height: auto; margin: 0 0 4px; font-family: var(--nl-ui); }
-html.new-look .content .media-group > a[data-jqm-dropdown] {
+html:root .content .media-group { position: relative; display: flex; justify-content: center; gap: 6px; height: auto; margin: 0 0 4px; font-family: var(--nl-ui); }
+html:root .content .media-group > a[data-jqm-dropdown] {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2949,10 +2971,10 @@ html.new-look .content .media-group > a[data-jqm-dropdown] {
   font-size: 18px;
   text-decoration: none;
 }
-html.new-look .content .media-group > a[data-jqm-dropdown]:hover,
-html.new-look .content .media-group > a.jqm-dropdown-open { background: var(--nl-hover); }
-html.new-look .content .media-group i { color: var(--nl-blue); }
-html.new-look .content .media-group > .jqm-dropdown {
+html:root .content .media-group > a[data-jqm-dropdown]:hover,
+html:root .content .media-group > a.jqm-dropdown-open { background: var(--nl-hover); }
+html:root .content .media-group i { color: var(--nl-blue); }
+html:root .content .media-group > .jqm-dropdown {
   top: 38px !important;
   left: 50% !important;
   z-index: 30;
@@ -2960,9 +2982,9 @@ html.new-look .content .media-group > .jqm-dropdown {
   transform: translateX(-50%);
   font-size: 14px !important;
 }
-html.new-look .content .media-group > .jqm-dropdown::before,
-html.new-look .content .media-group > .jqm-dropdown::after { display: none; }
-html.new-look .content .jqm-dropdown-menu {
+html:root .content .media-group > .jqm-dropdown::before,
+html:root .content .media-group > .jqm-dropdown::after { display: none; }
+html:root .content .jqm-dropdown-menu {
   min-width: 200px;
   max-height: 60vh;
   overflow: auto;
@@ -2973,7 +2995,7 @@ html.new-look .content .jqm-dropdown-menu {
   box-shadow: 0 8px 24px rgba(0, 0, 0, .18);
   font-size: 14px !important;
 }
-html.new-look .content .jqm-dropdown-menu li > a {
+html:root .content .jqm-dropdown-menu li > a {
   display: flex;
   align-items: center;
   gap: 4px;
@@ -2983,21 +3005,21 @@ html.new-look .content .jqm-dropdown-menu li > a {
   color: var(--nl-blue);
   font: 600 14px/1.3 var(--nl-ui);
 }
-html.new-look .content .jqm-dropdown-menu li > a:hover { background: var(--nl-tint); color: var(--nl-blue); }
-html.new-look .content span.mediaMenuItemId { color: var(--nl-muted); font-weight: 600; }
-html.new-look .content span.mediaMenuItemPeople { color: var(--nl-blue); font-weight: 600; }
+html:root .content .jqm-dropdown-menu li > a:hover { background: var(--nl-tint); color: var(--nl-blue); }
+html:root .content span.mediaMenuItemId { color: var(--nl-muted); font-weight: 600; }
+html:root .content span.mediaMenuItemPeople { color: var(--nl-blue); font-weight: 600; }
 
 
 /* ============================================================
    4. BUILD PANEL: a side panel on wide screens, so the service
       stays in view; the whole page on narrower ones, as before
    ============================================================ */
-html.new-look #sb-build-panel {
+html:root #sb-build-panel {
   top: var(--nl-bar-h) !important;
   height: calc(100% - var(--nl-bar-h)) !important;
   background: var(--nl-raised) !important;
 }
-html.new-look #sb-build-panel > div:first-child {
+html:root #sb-build-panel > div:first-child {
   flex-wrap: wrap;
   gap: 2px 12px;
   padding: 8px 14px !important;
@@ -3005,8 +3027,8 @@ html.new-look #sb-build-panel > div:first-child {
   background: var(--nl-raised) !important;
   font-family: var(--nl-ui) !important;
 }
-html.new-look #sb-build-panel > div:first-child > span { flex: 1 1 auto; color: var(--nl-ink) !important; font: 700 16px/1.3 var(--nl-ui) !important; }
-html.new-look #sb-build-panel > div:first-child > span::before {
+html:root #sb-build-panel > div:first-child > span { flex: 1 1 auto; color: var(--nl-ink) !important; font: 700 16px/1.3 var(--nl-ui) !important; }
+html:root #sb-build-panel > div:first-child > span::before {
   content: 'Service Builder';
   display: block;
   color: var(--nl-muted);
@@ -3014,7 +3036,7 @@ html.new-look #sb-build-panel > div:first-child > span::before {
   letter-spacing: .06em;
   text-transform: uppercase;
 }
-html.new-look #sb-build-panel-return {
+html:root #sb-build-panel-return {
   display: inline-flex;
   align-items: center;
   min-height: 40px;
@@ -3026,20 +3048,20 @@ html.new-look #sb-build-panel-return {
   font: 600 15px/1.2 var(--nl-ui);
   text-decoration: none !important;
 }
-html.new-look #sb-build-panel-return:hover { background: var(--nl-tint); }
+html:root #sb-build-panel-return:hover { background: var(--nl-tint); }
 /* Hidden until its own stylesheet is in place, so it does not flicker */
-html.new-look #sb-build-panel iframe { background: var(--nl-raised); }
-html.new-look #sb-build-panel iframe:not(.nl-ready) { visibility: hidden; }
+html:root #sb-build-panel iframe { background: var(--nl-raised); }
+html:root #sb-build-panel iframe:not(.nl-ready) { visibility: hidden; }
 
 @media (min-width: 1100px) {
-  html.new-look #sb-build-panel { left: auto !important; right: 0; width: var(--nl-panel-w) !important; box-sizing: border-box; border-left: 1px solid var(--nl-rule); }
-  html.new-look.nl-build-open .content { margin-right: var(--nl-panel-w); }
-  html.new-look.nl-build-open #nl-player { right: var(--nl-panel-w); }
+  html:root #sb-build-panel { left: auto !important; right: 0; width: var(--nl-panel-w) !important; box-sizing: border-box; border-left: 1px solid var(--nl-rule); }
+  html:root.nl-build-open .content { margin-right: var(--nl-panel-w); }
+  html:root.nl-build-open #nl-player { right: var(--nl-panel-w); }
 }
 
 /* Matins Preferences (ma2 pages): one column, name on the left, switch on the right,
    "Apply" always in view at the foot */
-html.new-look .pref-panel {
+html:root .pref-panel {
   top: var(--nl-bar-h);
   box-sizing: border-box;
   height: calc(100% - var(--nl-bar-h));
@@ -3049,13 +3071,13 @@ html.new-look .pref-panel {
   color: var(--nl-ink);
   font: 400 15px/1.5 var(--nl-ui);
 }
-html.new-look .pref-panel h2 { max-width: 620px; margin: 0 auto 8px; color: var(--nl-ink); font: 700 22px/1.3 var(--nl-ui); }
-html.new-look .pref-opts { display: flex; flex-wrap: wrap; align-items: stretch; max-width: 620px; margin: 0 auto; }
-html.new-look .pref-opts > div { flex: 1 0 100%; }
-html.new-look .pref-panel .pref-instructions { padding: 0 0 8px; }
-html.new-look .pref-panel p { margin: 0 0 8px; color: var(--nl-muted); font: 400 14px/1.5 var(--nl-ui); text-indent: 0; text-align: left; }
-html.new-look .pref-opts > div:has(> .pref-left) { display: flex; }
-html.new-look .pref-panel :is(.pref-left, .pref-right) {
+html:root .pref-panel h2 { max-width: 620px; margin: 0 auto 8px; color: var(--nl-ink); font: 700 22px/1.3 var(--nl-ui); }
+html:root .pref-opts { display: flex; flex-wrap: wrap; align-items: stretch; max-width: 620px; margin: 0 auto; }
+html:root .pref-opts > div { flex: 1 0 100%; }
+html:root .pref-panel .pref-instructions { padding: 0 0 8px; }
+html:root .pref-panel p { margin: 0 0 8px; color: var(--nl-muted); font: 400 14px/1.5 var(--nl-ui); text-indent: 0; text-align: left; }
+html:root .pref-opts > div:has(> .pref-left) { display: flex; }
+html:root .pref-panel :is(.pref-left, .pref-right) {
   display: flex;
   align-items: center;
   float: none;
@@ -3067,13 +3089,13 @@ html.new-look .pref-panel :is(.pref-left, .pref-right) {
   border-top: 1px solid var(--nl-rule);
   text-align: left;
 }
-html.new-look .pref-panel .pref-left { flex: 1 1 calc(100% - 64px); }
-html.new-look .pref-panel .pref-right { flex: 0 0 64px; justify-content: flex-end; }
-html.new-look .pref-panel .pref-left label { flex: 1; margin: 0; padding: 10px 0; color: var(--nl-ink); font: 600 15px/1.3 var(--nl-ui); cursor: pointer; }
-html.new-look .pref-panel .pref-spacer { height: 14px; }
-html.new-look .pref-panel .pref-spacer + .pref-spacer { display: none; }
-html.new-look .pref-panel hr { flex: 1 0 100%; width: 100% !important; margin: 14px 0; border: 0 !important; border-top: 2px solid var(--nl-edge) !important; }
-html.new-look .pref-panel input[type="checkbox"] {
+html:root .pref-panel .pref-left { flex: 1 1 calc(100% - 64px); }
+html:root .pref-panel .pref-right { flex: 0 0 64px; justify-content: flex-end; }
+html:root .pref-panel .pref-left label { flex: 1; margin: 0; padding: 10px 0; color: var(--nl-ink); font: 600 15px/1.3 var(--nl-ui); cursor: pointer; }
+html:root .pref-panel .pref-spacer { height: 14px; }
+html:root .pref-panel .pref-spacer + .pref-spacer { display: none; }
+html:root .pref-panel hr { flex: 1 0 100%; width: 100% !important; margin: 14px 0; border: 0 !important; border-top: 2px solid var(--nl-edge) !important; }
+html:root .pref-panel input[type="checkbox"] {
   position: relative;
   width: 52px;
   height: 32px;
@@ -3085,13 +3107,13 @@ html.new-look .pref-panel input[type="checkbox"] {
   -webkit-appearance: none;
   cursor: pointer;
 }
-html.new-look .pref-panel input[type="checkbox"]::after { content: ''; position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%; background: #F8F9FA; }
-html.new-look .pref-panel input[type="checkbox"]:checked { background: var(--nl-sel); }
-html.new-look .pref-panel input[type="checkbox"]:checked::after { left: 23px; background: var(--nl-onsel); }
-html.new-look .pref-panel input[type="radio"] { width: 24px; height: 24px; margin: 0 14px 0 0; accent-color: var(--nl-sel); }
-html.new-look .pref-panel input:disabled { opacity: .45; cursor: not-allowed; }
-html.new-look .pref-panel .pref-instructions + .pref-closer { display: none; } /* the same button is at the foot */
-html.new-look .pref-panel .pref-closer {
+html:root .pref-panel input[type="checkbox"]::after { content: ''; position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%; background: #F8F9FA; }
+html:root .pref-panel input[type="checkbox"]:checked { background: var(--nl-sel); }
+html:root .pref-panel input[type="checkbox"]:checked::after { left: 23px; background: var(--nl-onsel); }
+html:root .pref-panel input[type="radio"] { width: 24px; height: 24px; margin: 0 14px 0 0; accent-color: var(--nl-sel); }
+html:root .pref-panel input:disabled { opacity: .45; cursor: not-allowed; }
+html:root .pref-panel .pref-instructions + .pref-closer { display: none; } /* the same button is at the foot */
+html:root .pref-panel .pref-closer {
   position: sticky;
   bottom: 0;
   float: none;
@@ -3106,15 +3128,15 @@ html.new-look .pref-panel .pref-closer {
   text-align: center;
   text-decoration: none;
 }
-html.new-look .agesMenu > a.nl-pref-btn { padding: 0 12px; border: 1px solid var(--nl-edge); background: var(--nl-raised) !important; }
-html.new-look .agesMenu > a.nl-pref-btn > :is(i, svg) { display: none; }
-html.new-look .content p.print-btn { display: none; } /* both are in the bar */
+html:root .agesMenu > a.nl-pref-btn { padding: 0 12px; border: 1px solid var(--nl-edge); background: var(--nl-raised) !important; }
+html:root .agesMenu > a.nl-pref-btn > :is(i, svg) { display: none; }
+html:root .content p.print-btn { display: none; } /* both are in the bar */
 
 
 /* ============================================================
    4b. SCORES AND RECORDINGS, AND THE END OF THE SERVICE
    ============================================================ */
-html.new-look #nl-score {
+html:root #nl-score {
   display: none;
   position: fixed;
   top: var(--nl-bar-h);
@@ -3127,13 +3149,13 @@ html.new-look #nl-score {
   border-left: 1px solid var(--nl-rule);
   background: var(--nl-raised);
 }
-html.new-look.nl-score-open #nl-score { display: flex; }
-html.new-look #nl-score .nl-score-head { display: flex; align-items: center; gap: 2px; padding: 2px 4px 2px 14px; border-bottom: 1px solid var(--nl-rule); }
-html.new-look #nl-score b { flex: 1 1 0; min-width: 0; overflow: hidden; color: var(--nl-muted); font: 600 14px/1.4 var(--nl-ui); text-overflow: ellipsis; white-space: nowrap; }
-html.new-look #nl-score iframe { flex: 1 1 0; width: 100%; min-height: 0; border: 0; background: var(--nl-tint); }
-html.new-look.nl-score-full #nl-score { top: 0 !important; left: 0; z-index: 3000; width: 100%; height: 100% !important; }
+html:root.nl-score-open #nl-score { display: flex; }
+html:root #nl-score .nl-score-head { display: flex; align-items: center; gap: 2px; padding: 2px 4px 2px 14px; border-bottom: 1px solid var(--nl-rule); }
+html:root #nl-score b { flex: 1 1 0; min-width: 0; overflow: hidden; color: var(--nl-muted); font: 600 14px/1.4 var(--nl-ui); text-overflow: ellipsis; white-space: nowrap; }
+html:root #nl-score iframe { flex: 1 1 0; width: 100%; min-height: 0; border: 0; background: var(--nl-tint); }
+html:root.nl-score-full #nl-score { top: 0 !important; left: 0; z-index: 3000; width: 100%; height: 100% !important; }
 
-html.new-look #nl-player {
+html:root #nl-player {
   display: none;
   position: fixed;
   right: 0;
@@ -3149,40 +3171,40 @@ html.new-look #nl-player {
   color: var(--nl-ink);
   font-family: var(--nl-ui);
 }
-html.new-look.nl-player-open #nl-player { display: flex; }
-html.new-look #nl-player b { flex: 0 1 auto; max-width: 40%; overflow: hidden; font: 700 14px/1.4 var(--nl-ui); text-overflow: ellipsis; white-space: nowrap; }
-html.new-look #nl-player audio { flex: 1 1 200px; min-width: 0; height: 40px; }
-html.new-look #nl-player .nl-player-note { flex: 1 0 100%; color: var(--nl-muted); font: 400 12px/1.4 var(--nl-ui); }
-html.new-look.nl-player-open #nl-score { bottom: var(--nl-player-h, 84px); }
-html.new-look.nl-player-open .content { padding-bottom: 180px; }
+html:root.nl-player-open #nl-player { display: flex; }
+html:root #nl-player b { flex: 0 1 auto; max-width: 40%; overflow: hidden; font: 700 14px/1.4 var(--nl-ui); text-overflow: ellipsis; white-space: nowrap; }
+html:root #nl-player audio { flex: 1 1 200px; min-width: 0; height: 40px; }
+html:root #nl-player .nl-player-note { flex: 1 0 100%; color: var(--nl-muted); font: 400 12px/1.4 var(--nl-ui); }
+html:root.nl-player-open #nl-score { bottom: var(--nl-player-h, 84px); }
+html:root.nl-player-open .content { padding-bottom: 180px; }
 
 @media (min-width: 900px) {
-  html.new-look.nl-score-open .content { margin-right: 52%; }
-  html.new-look.nl-score-open #LoB { columns: 1; }
+  html:root.nl-score-open .content { margin-right: 52%; }
+  html:root.nl-score-open #LoB { columns: 1; }
 }
 @media (max-width: 899px) {
-  html.new-look #nl-score { top: 45%; left: 0; width: 100%; border-top: 1px solid var(--nl-edge); border-left: 0; box-shadow: 0 -8px 24px rgba(0, 0, 0, .18); }
-  html.new-look.nl-score-open .content { padding-bottom: 65vh; }
+  html:root #nl-score { top: 45%; left: 0; width: 100%; border-top: 1px solid var(--nl-edge); border-left: 0; box-shadow: 0 -8px 24px rgba(0, 0, 0, .18); }
+  html:root.nl-score-open .content { padding-bottom: 65vh; }
 }
 @media (max-width: 899px) and (orientation: landscape) {
-  html.new-look #nl-score { top: 0; }
+  html:root #nl-score { top: 0; }
 }
 @media (max-width: 599px) {
-  html.new-look #nl-player b { flex: 1 1 0; max-width: none; }
-  html.new-look #nl-player audio { order: 2; flex: 1 0 100%; }
-  html.new-look #nl-player .nl-player-note { order: 3; }
+  html:root #nl-player b { flex: 1 1 0; max-width: none; }
+  html:root #nl-player audio { order: 2; flex: 1 0 100%; }
+  html:root #nl-player .nl-player-note { order: 3; }
 }
 
 /* The commemoration under the date */
-html.new-look #nl-heading .nl-saints { margin: 2px auto 0; max-width: 34em; color: var(--nl-ink); font: italic 400 1.25em/1.4 var(--nl-face); letter-spacing: 0; text-transform: none; }
-html.new-look #nl-heading .nl-date[lang="el"] .nl-saints { font-family: var(--nl-face-el); }
+html:root #nl-heading .nl-saints { margin: 2px auto 0; max-width: 34em; color: var(--nl-ink); font: italic 400 1.25em/1.4 var(--nl-face); letter-spacing: 0; text-transform: none; }
+html:root #nl-heading .nl-date[lang="el"] .nl-saints { font-family: var(--nl-face-el); }
 
-html.new-look #nl-closing { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 1100px; margin: 36px auto 0; font-family: var(--nl-ui); }
-html.new-look #nl-closing .nl-cross { flex: 1 0 100%; display: flex; align-items: center; gap: 16px; color: var(--nl-rubric); font-size: 20px; line-height: 1; }
-html.new-look #nl-closing .nl-cross::before,
-html.new-look #nl-closing .nl-cross::after { flex: 0 0 auto; }
-html.new-look #nl-closing .nl-cross::after { margin: 0 auto; }
-html.new-look #nl-closing a.nl-closing-link {
+html:root #nl-closing { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 1100px; margin: 36px auto 0; font-family: var(--nl-ui); }
+html:root #nl-closing .nl-cross { flex: 1 0 100%; display: flex; align-items: center; gap: 16px; color: var(--nl-rubric); font-size: 20px; line-height: 1; }
+html:root #nl-closing .nl-cross::before,
+html:root #nl-closing .nl-cross::after { flex: 0 0 auto; }
+html:root #nl-closing .nl-cross::after { margin: 0 auto; }
+html:root #nl-closing a.nl-closing-link {
   display: inline-flex;
   align-items: center;
   min-height: 48px;
@@ -3194,69 +3216,69 @@ html.new-look #nl-closing a.nl-closing-link {
   font: 600 16px/1.3 var(--nl-ui);
   text-decoration: none;
 }
-html.new-look #nl-closing a.nl-closing-link:hover { background: var(--nl-tint); }
+html:root #nl-closing a.nl-closing-link:hover { background: var(--nl-tint); }
 
 
 /* ============================================================
    5. NARROWER SCREENS
    ============================================================ */
 @media (max-width: 1099px) {
-  html.new-look .nl-back::after { display: none; }
-  html.new-look .nl-back::before { margin: 0; }
-  html.new-look .nl-lang-word { display: none; }
+  html:root .nl-back::after { display: none; }
+  html:root .nl-back::before { margin: 0; }
+  html:root .nl-lang-word { display: none; }
 }
 
 @media (max-width: 820px) {
-  html.new-look .nl-title-btn .nl-word { display: none; }
-  html.new-look .nl-lang-btn .nl-long { display: none; }
-  html.new-look .nl-lang-btn .nl-short { display: inline; }
+  html:root .nl-title-btn .nl-word { display: none; }
+  html:root .nl-lang-btn .nl-long { display: none; }
+  html:root .nl-lang-btn .nl-short { display: inline; }
 }
 
 @media (max-width: 599px) {
-  html.new-look .agesMenu { gap: 2px; padding: 6px 4px; }
-  html.new-look .agesMenu > a,
-  html.new-look .nl-btn { min-width: 38px; padding: 0 4px; }
-  html.new-look .agesMenu > a.nl-back { min-width: 30px; }
-  html.new-look .nl-title-btn,
-  html.new-look .nl-title-btn:hover { border: 0; background: transparent !important; }
-  html.new-look .nl-title-btn .nl-name,
-  html.new-look .nl-title-btn .nl-caret { display: none; }
-  html.new-look .nl-title-btn[disabled] { display: none; }
-  html.new-look .nl-sizes { display: none; }
-  html.new-look .nl-btn.nl-lang-btn { gap: 4px; padding: 0 8px; font-size: 14px; }
-  html.new-look .agesMenu > a.buildMode { padding: 0 8px; }
-  html.new-look .agesMenu > a.nl-pref-btn { padding: 0 6px; }
-  html.new-look .agesMenu > a.nl-pref-btn::before,
-  html.new-look .agesMenu > a.nl-pref-btn::after { display: none; }
-  html.new-look .agesMenu > a.nl-pref-btn > svg { display: inline-block; }
-  html.new-look .agesMenu .build-mode-line1::after,
-  html.new-look .agesMenu .build-mode-line2 { display: none !important; }
+  html:root .agesMenu { gap: 2px; padding: 6px 4px; }
+  html:root .agesMenu > a,
+  html:root .nl-btn { min-width: 38px; padding: 0 4px; }
+  html:root .agesMenu > a.nl-back { min-width: 30px; }
+  html:root .nl-title-btn,
+  html:root .nl-title-btn:hover { border: 0; background: transparent !important; }
+  html:root .nl-title-btn .nl-name,
+  html:root .nl-title-btn .nl-caret { display: none; }
+  html:root .nl-title-btn[disabled] { display: none; }
+  html:root .nl-sizes { display: none; }
+  html:root .nl-btn.nl-lang-btn { gap: 4px; padding: 0 8px; font-size: 14px; }
+  html:root .agesMenu > a.buildMode { padding: 0 8px; }
+  html:root .agesMenu > a.nl-pref-btn { padding: 0 6px; }
+  html:root .agesMenu > a.nl-pref-btn::before,
+  html:root .agesMenu > a.nl-pref-btn::after { display: none; }
+  html:root .agesMenu > a.nl-pref-btn > svg { display: inline-block; }
+  html:root .agesMenu .build-mode-line1::after,
+  html:root .agesMenu .build-mode-line2 { display: none !important; }
 
-  html.new-look.nl-search-open .agesMenu .vs-find-container { right: 0; left: 0; flex-basis: auto; max-width: none; border-width: 0 0 1px; }
-  html.new-look .agesMenu .vs-find-input-wrapper { flex: 1 1 100%; }
-  html.new-look .agesMenu .vs-find-input { flex: 1; width: auto; min-width: 0; }
-  html.new-look .nl-drawer { right: 0; left: 0; width: auto; max-width: none; max-height: 70vh; }
+  html:root.nl-search-open .agesMenu .vs-find-container { right: 0; left: 0; flex-basis: auto; max-width: none; border-width: 0 0 1px; }
+  html:root .agesMenu .vs-find-input-wrapper { flex: 1 1 100%; }
+  html:root .agesMenu .vs-find-input { flex: 1; width: auto; min-width: 0; }
+  html:root .nl-drawer { right: 0; left: 0; width: auto; max-width: none; max-height: 70vh; }
 
-  html.new-look #LoB { columns: 1; padding: 8px 10px; }
-  html.new-look .content { padding-right: 10px; padding-left: 10px; }
-  html.new-look .content td.leftCell { padding-right: 7px; }
-  html.new-look .content td.rightCell { padding-left: 7px; }
-  html.new-look.nl-view-gr .content,
-  html.new-look.nl-view-en .content { padding-right: 16px; padding-left: 16px; }
-  html.new-look.nl-view-gr .content td,
-  html.new-look.nl-view-en .content td { padding: 0; }
-  html.new-look #sb-build-panel-return { width: 100%; justify-content: center; }
+  html:root #LoB { columns: 1; padding: 8px 10px; }
+  html:root .content { padding-right: 10px; padding-left: 10px; }
+  html:root .content td.leftCell { padding-right: 7px; }
+  html:root .content td.rightCell { padding-left: 7px; }
+  html:root.nl-view-gr .content,
+  html:root.nl-view-en .content { padding-right: 16px; padding-left: 16px; }
+  html:root.nl-view-gr .content td,
+  html:root.nl-view-en .content td { padding: 0; }
+  html:root #sb-build-panel-return { width: 100%; justify-content: center; }
 }
 
 
 /* The smallest phones */
 @media (max-width: 399px) {
-  html.new-look .agesMenu { gap: 1px; }
-  html.new-look .agesMenu > a,
-  html.new-look .nl-btn { min-width: 34px; padding: 0 2px; }
-  html.new-look .agesMenu > a.nl-back { min-width: 26px; }
-  html.new-look .nl-btn.nl-lang-btn,
-  html.new-look .agesMenu > a.buildMode { padding: 0 6px; }
+  html:root .agesMenu { gap: 1px; }
+  html:root .agesMenu > a,
+  html:root .nl-btn { min-width: 34px; padding: 0 2px; }
+  html:root .agesMenu > a.nl-back { min-width: 26px; }
+  html:root .nl-btn.nl-lang-btn,
+  html:root .agesMenu > a.buildMode { padding: 0 6px; }
 }
 
 
@@ -3266,7 +3288,7 @@ html.new-look #nl-closing a.nl-closing-link:hover { background: var(--nl-tint); 
    ============================================================ */
 @media print {
   /* Printed from night view: the day colors, so the text is dark on white paper */
-  html.new-look[data-theme="dark"] {
+  html:root[data-theme="dark"] {
     --nl-surface: #FFFFFF;
     --nl-raised: #FFFFFF;
     --nl-tint: #EEE9DF;
@@ -3275,15 +3297,15 @@ html.new-look #nl-closing a.nl-closing-link:hover { background: var(--nl-tint); 
     --nl-rubric: #B62226;
     --nl-blue: #174985;
   }
-  html.new-look .agesMenu,
-  html.new-look #LoB,
-  html.new-look #sb-build-panel,
-  html.new-look .pref-panel,
-  html.new-look #nl-score,
-  html.new-look #nl-player,
-  html.new-look #nl-closing,
-  html.new-look .content .media-group { display: none !important; }
-  html.new-look .content { margin: 0 !important; padding: 0; background: #FFFFFF; color: #000000; }
+  html:root .agesMenu,
+  html:root #LoB,
+  html:root #sb-build-panel,
+  html:root .pref-panel,
+  html:root #nl-score,
+  html:root #nl-player,
+  html:root #nl-closing,
+  html:root .content .media-group { display: none !important; }
+  html:root .content { margin: 0 !important; padding: 0; background: #FFFFFF; color: #000000; }
 }
 
 /* --- PDF asked for on the home page: what is happening, and a button to repeat it --- */

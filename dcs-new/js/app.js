@@ -23,5 +23,7 @@ requirejs.config({
     }
 });
 
-// Load the main app module to start the app
-requirejs(["app/main"]);
+// Start the app: the modules app/main.js asked for, asked for here directly
+// (one fetch less before the page's scripts run; DRAFT 2026-12-18)
+requirejs(["dcs","angular","ui_bootstrap_tpls","angular_app","pref_app"], function (dcs, angular, ui_bootstrap_tpls, angular_app, pref_app) {
+});
