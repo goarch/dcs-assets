@@ -2365,7 +2365,8 @@ function hideParishAllLeft() {
 
   // 3. Hide the Greek columns
   //$("td:even").css("background-color", "#FFF7E6");
-  $("td:even").css("display", "none");
+  serviceLanguageCells('left').css("display", "none");
+  showCoverAndCreditsLanguage('en');
   $("td").css("border", "0");
 
   console.log("Hiding all left columns (English only view, tap-to-swap enabled).");
@@ -2386,7 +2387,8 @@ function hideParishAllRight() {
 
   // 3. Hide the English columns
   //$("td:even").css("background-color", "#FFF7E6");
-  $("td:odd").css("display", "none");
+  serviceLanguageCells('right').css("display", "none");
+  showCoverAndCreditsLanguage('gr');
   $("td").css("border", "0");
 
   console.log("Hiding all right columns (Greek only view, tap-to-swap enabled).");
@@ -2399,6 +2401,7 @@ function hideParishAllRight() {
 function showParishBothColumns() {
   // 1. Reset all display properties
   $("td").css("display", ""); // Show both columns
+  showCoverAndCreditsLanguage('both');
   //$("td").css("background-color", "#FFF7E6"); // Reapply colors as per your original code
   $("div.media-group-empty").css("display", "");
 

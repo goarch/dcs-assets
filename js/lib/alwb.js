@@ -76,6 +76,16 @@ function resumeSwap(myRow) {
   $("tr:has(.media-group)").attr("onclick", "swapLang(this)");
 }
 
+/**
+ * The Greek (td.leftCell) or English (td.rightCell) cells of the service.
+ * Selected by class, not by counting cells (td:even / td:odd), and leaving
+ * out the cover and credits tables: splitTable() removes one language there,
+ * so counting across them reversed Greek and English in some services.
+ */
+function serviceLanguageCells(side) {
+  return $(side === 'left' ? 'td.leftCell' : 'td.rightCell').not('#coverTable td, #creditsTable td');
+}
+
 function hideAllLeft() {
   $("td").css("display", "");
   $("div.media-group-empty").css("display", "");
@@ -83,8 +93,8 @@ function hideAllLeft() {
   $("tr:has(p.alttext,p.chant,p.heirmos,p.hymn,p.hymnlinefirst,p.hymnlinemiddle,p.hymnlinelast,p.prayer,p.prayerzero,p.verse,p.versecenter,p.inaudible,p.dialog,p.dialogzero,p.reading,p.readingzero,p.readingcenter,p.readingcenterzero,p.rubric,.media-group,.dialogafteractor,p.iambiccanon1,p.iambiccanon234,p.iambiccanon5)").attr("onclick", "swapLang(this)");
   $(".media-icon,i,li").attr("onmousedown", "stopSwap(this)");
   $(".media-icon,i,li").attr("onmouseout", "resumeSwap(this)");
-  $("td:even").css("background-color", "#FFF7E6");
-  $("td:even").css("display", "none");
+  serviceLanguageCells('left').css("background-color", "#FFF7E6");
+  serviceLanguageCells('left').css("display", "none");
   $("td").css("border", "0");
 
   // Added
@@ -102,8 +112,8 @@ function hideAllRight() {
   $("tr:has(p.alttext,p.chant,p.heirmos,p.hymn,p.hymnlinefirst,p.hymnlinemiddle,p.hymnlinelast,p.prayer,p.prayerzero,p.verse,p.versecenter,p.inaudible,p.dialog,p.dialogzero,p.reading,p.readingzero,p.readingcenter,p.readingcenterzero,p.rubric,.media-group,.dialogafteractor,p.iambiccanon1,p.iambiccanon234,p.iambiccanon5)").attr("onclick", "swapLang(this)");
   $(".media-icon,i,li").attr("onmousedown", "stopSwap(this)");
   $(".media-icon,i,li").attr("onmouseout", "resumeSwap(this)");
-  $("td:even").css("background-color", "#FFF7E6");
-  $("td:odd").css("display", "none");
+  serviceLanguageCells('left').css("background-color", "#FFF7E6");
+  serviceLanguageCells('right').css("display", "none");
   $("td").css("border", "0");
 
   // Added
@@ -155,7 +165,7 @@ function showAll() {
   $(".media-icon,i,li").removeAttr("onmouseout", "resumeSwap(this)");
   $("td").css("display", "");
   $("td").css("border", "");
-  $("td:even").css("background-color", "#FBF0D9");
+  serviceLanguageCells('left').css("background-color", "#FBF0D9");
 
   // Added
   $('.fa-columns.ages-col-picker').hide();
@@ -1938,7 +1948,7 @@ function hideParishAllLeft() {
 
   // 3. Hide the Greek columns
   //$("td:even").css("background-color", "#FFF7E6");
-  $("td:even").css("display", "none");
+  serviceLanguageCells('left').css("display", "none");
   $("td").css("border", "0");
 
   console.log("Hiding all left columns (English only view, tap-to-swap enabled).");
@@ -1959,7 +1969,7 @@ function hideParishAllRight() {
 
   // 3. Hide the English columns
   //$("td:even").css("background-color", "#FFF7E6");
-  $("td:odd").css("display", "none");
+  serviceLanguageCells('right').css("display", "none");
   $("td").css("border", "0");
 
   console.log("Hiding all right columns (Greek only view, tap-to-swap enabled).");
